@@ -44,14 +44,12 @@ class SplitEvenOdd(InteractiveScene):
         self.play(LaggedStart(*[FadeIn(c, UP) for c in cards], lag_ratio=0.1, run_time=1.4))
 
         note = NarrationBoard(self)
-        note.say("把 8 个系数按位置排开，现在要把它一分为二", hold=3.0)
-
         self.play(
             *[cards[i][0].animate.set_stroke(color=EVEN_COLOR, width=3) for i in EVEN_IDX],
             *[cards[i][0].animate.set_stroke(color=ODD_COLOR, width=3) for i in ODD_IDX],
             run_time=1.2,
         )
-        note.say("偶数位置的系数留一组，奇数位置的系数另分一组", hold=3.0)
+        note.say("从 0 开始编号。偶数下标一组，奇数下标一组。", hold=2.6)
 
         # 目标位置：先用副本排好，再把真卡片平移过去
         tmpl_even = VGroup(*[cards[i].copy() for i in EVEN_IDX])
@@ -79,7 +77,7 @@ class SplitEvenOdd(InteractiveScene):
         ).arrange(DOWN, buff=0.14).next_to(odd_group, LEFT, buff=0.55)
 
         self.play(FadeIn(e_tag, RIGHT), FadeIn(o_tag, RIGHT), run_time=1.0)
-        note.say("这两组各自又是一个规模减半的多项式", hold=3.0)
+        note.say("把每组系数从常数项排起，各得到一个半长的多项式。", hold=3.0)
 
         note.clear()
         e_formula = Tex(
@@ -97,10 +95,7 @@ class SplitEvenOdd(InteractiveScene):
             LaggedStart(*[FadeIn(f, UP) for f in formulas], lag_ratio=0.35),
             run_time=1.4,
         )
-        self.wait(2.8)
-
-        note.say("这一步只花了搬运的功夫，真正的计算在两个子问题上递归", hold=3.2)
-        note.clear()
+        self.wait(3.6)
 
 
 # ================================================================ 3.2
@@ -125,7 +120,7 @@ class ButterflyCombine(InteractiveScene):
         self.play(LaggedStart(*[FadeIn(m, scale=0.6) for m in nodes], lag_ratio=0.06, run_time=1.2))
         self.wait(0.5)
 
-        note.say("两个半长结果都算好之后，用一次乘法就能拼出两个输出", hold=3.2)
+        note.say("左边是两个半长 DFT 的结果。看同一对数怎么给出两个输出。", hold=3.2)
 
         # 四条连线，按来源分色：蓝=E 的贡献，绿=O 的贡献。
         # 权重只挂在从 O 出发的两条上 —— E 的两条系数都是 1。
@@ -151,7 +146,7 @@ class ButterflyCombine(InteractiveScene):
         self.play(Write(w_up), Write(w_dn))
         self.wait(1.0)
 
-        note.say("上面一路加，下面一路减，这就是折半引理在起作用", hold=3.2)
+        note.say("上下两个取值点相差半圈。平方后重合，奇数组的乘数正好反号。", hold=3.8)
         note.clear()
 
         results = VGroup(
@@ -161,7 +156,7 @@ class ButterflyCombine(InteractiveScene):
         results.to_edge(DOWN, buff=0.55)
 
         self.play(LaggedStart(*[FadeIn(r, UP) for r in results], lag_ratio=0.35), run_time=1.4)
-        self.wait(3.0)
+        self.wait(4.0)
 
 
 # ================================================================ 3.3
@@ -191,7 +186,7 @@ class RecursionTree(InteractiveScene):
             blocks.move_to(UP * y)
             rows.add(blocks)
 
-        note.say("每分一次，问题数目翻倍，单个规模减半", hold=3.0)
+        note.say("每往下一层，问题数翻倍，每个问题的规模减半。", hold=2.5)
         self.play(FadeIn(rows[0], UP), run_time=0.8)
         self.wait(0.4)
         for i in range(1, len(rows)):
@@ -209,7 +204,7 @@ class RecursionTree(InteractiveScene):
         self.play(LaggedStart(*[FadeIn(c, RIGHT) for c in costs], lag_ratio=0.2, run_time=1.4))
         self.wait(1.0)
 
-        note.say("每一层加起来都是 8：规模变小了，代价并没有增加", hold=3.2)
+        note.say("每层的总规模都是 8。往回合并时，每层做的蝶形一样多。", hold=3.3)
         note.clear()
 
         line1 = VGroup(

@@ -60,13 +60,13 @@ class ProductAsRotation(InteractiveScene):
 
         self.play(GrowArrow(z_group[0]), FadeIn(z_group[1], scale=0.5))
         self.play(Write(z_group[2]), FadeIn(panel, shift=RIGHT))
-        self.wait()
+        self.wait(0.4)
 
         note = NarrationBoard(self)
-        note.say("每个复数有两个身份：模长是离原点的距离，辐角是相对正实轴转过的角度", hold=3.0)
+        note.say("模长是到原点的距离，辐角从正实轴量起。", hold=2.6)
 
         # ---- ① 乘 3：只拉伸，不转向
-        note.say("先看拉伸：乘 3 把模长变成三倍，方向一点没变", hold=2.5)
+        note.say("乘 3，箭头沿原方向拉到三倍长。", hold=2.0)
         times3 = Tex(R"\times 3", font_size=LABEL, color=ACCENT)
         times3.next_to(z_group[2], RIGHT, buff=0.35)
         ray = DashedLine(plane.n2p(0), plane.n2p(3.4 * z), color=MUTED, stroke_width=1.5)
@@ -77,7 +77,7 @@ class ProductAsRotation(InteractiveScene):
         self.play(r_tracker.animate.set_value(abs(z)), run_time=0.8)
 
         # ---- ② 乘 i：只旋转，不改长度
-        note.say("再看旋转：乘 i 绕原点转 90°，长度不变", hold=2.5)
+        note.say("乘 i，箭头逆时针转 90°。", hold=1.8)
         times_i = Tex(R"\times i", font_size=LABEL, color=ACCENT)
         times_i.next_to(z_group[2], RIGHT, buff=0.35)
         self.play(Write(times_i))
@@ -108,7 +108,7 @@ class ProductAsRotation(InteractiveScene):
         self.play(theta_tracker.animate.set_value(arg_z), run_time=0.8)
 
         # ---- ③ z · w：先拉伸，再旋转
-        note.say("一般乘法就是两件事一起做：模长相乘、辐角相加", hold=3.0)
+        note.say("现在乘另一个复数：先把模长相乘，再把辐角相加。", hold=2.6)
         w_group = VGroup(
             get_complex_arrow(plane, w, color=W_COLOR),
             get_complex_dot(plane, w, color=W_COLOR),
@@ -196,7 +196,7 @@ class QuotientGeometry(InteractiveScene):
         self.add(z_group, panel)
 
         note = NarrationBoard(self)
-        note.say("除法是乘法的反面：模长相除、辐角相减", hold=3.0)
+        note.say("除以 w，模长除以 w 的模长，辐角减去 w 的辐角。", hold=2.8)
 
         w_label = Tex(R"\div w", font_size=LABEL, color=W_COLOR)
         w_label.next_to(z_group[2], RIGHT, buff=0.35)
@@ -212,9 +212,6 @@ class QuotientGeometry(InteractiveScene):
             plane, z / w, R"z / w", DR, color=ACCENT, font_size=LABEL,
         )
         self.play(Write(result_label))
-        self.wait(1.0)
-
-        note.say("乘 w 与除以 w 互为逆运算，把模长和角度分别还原", hold=2.5)
 
         note.clear()
         identities = VGroup(
@@ -272,12 +269,11 @@ class EulerFormula(InteractiveScene):
         self.play(Write(label), FadeIn(panel, shift=LEFT))
 
         note = NarrationBoard(self)
-        note.say("单位圆上的复数模长都是 1，只剩「转了多少」这一个自由度", hold=3.0)
+        note.say("在单位圆上，知道角度就能找到这个点。", hold=2.2)
         self.play(ShowCreation(x_proj), ShowCreation(y_proj))
         self.play(theta_tracker.animate.set_value(self.THETA), run_time=1.4)
         self.wait(1.2)
 
-        note.say("于是给它一个简写，写成 e 的 iθ 次方：θ 就是转过的角度", hold=3.0)
         self.play(theta_tracker.animate.set_value(2 * self.THETA), run_time=1.0)
         self.wait(1.0)
 
@@ -291,7 +287,7 @@ class EulerFormula(InteractiveScene):
         self.play(FadeOut(euler, UP))
 
         # 推广：乘上模长 r，得到极坐标表示
-        note.say("再乘上模长 r，任意复数都能写成「模长乘旋转」，这就是极坐标表示", hold=4.0)
+        note.say("把单位圆上的箭头拉到长度 r，就得到复数的极坐标表示。", hold=3.2)
         self.play(FadeOut(panel, UP), FadeOut(one_label),
                   FadeOut(x_proj), FadeOut(y_proj))
         label.clear_updaters()
@@ -303,7 +299,7 @@ class EulerFormula(InteractiveScene):
         self.play(theta_tracker.animate.set_value(self.THETA), run_time=1.0)
         self.wait(1.0)
 
-        note.say("转满一整圈回到 1，这些等分位置就是单位根", hold=3.0)
+        note.say("绕一圈就回到 1。如果分 n 步转，每一步该转多少？", hold=2.8)
         self.play(r_tracker.animate.set_value(1.0), run_time=0.8)
         self.play(theta_tracker.animate.set_value(TAU), run_time=1.6)
         self.wait(2.0)
@@ -341,7 +337,7 @@ class RootsOfUnity(InteractiveScene):
         self.play(Write(definition))
 
         note = NarrationBoard(self)
-        note.say("1 的 n 次方根把单位圆平均分成 n 份；逐个乘下去就能走遍这些位置", hold=3.5)
+        note.say("从 1 出发，每次转一圈的 n 分之一，依次走过这 n 个根。", hold=3.2)
         self.play(
             LaggedStart(*map(ShowCreation, spokes), lag_ratio=0.08, run_time=2),
             LaggedStart(*[FadeIn(d, scale=0.5) for d in dots], lag_ratio=0.08, run_time=2),
@@ -351,7 +347,7 @@ class RootsOfUnity(InteractiveScene):
         self.wait(1.0)
 
         # ---------------- 性质① 半圈反号
-        note.say("转半圈恰好落到 -1，这就是半圈反号", hold=3.0)
+        note.say("转半圈，落到圆上正对面的点，相当于乘 −1。", hold=2.5)
         opposite = VGroup(*[
             DashedLine(plane.n2p(roots[k]), plane.n2p(roots[k + n // 2]),
                        color=SUM_COLOR, stroke_width=2)
@@ -381,7 +377,7 @@ class RootsOfUnity(InteractiveScene):
                   FadeOut(highlight), FadeOut(minus_one))
 
         # ---------------- 性质② 折半引理（重点镜头）
-        note.say("折半引理：每个根平方一下，八个位置塌缩成四个", hold=3.0)
+        note.say("把每个根平方，原来相对的两点会落到同一处。", hold=2.6)
         half_roots = get_nth_roots(n // 2)
         # 点塌缩后旧的 ω^k 标签不再对应任何点，一起淡出，避免 4 个标签悬空。
         # spokes 同理：8 条 45° 辐条里有 4 条没有点了，留着会误导成「还是八个根」。
@@ -412,7 +408,7 @@ class RootsOfUnity(InteractiveScene):
         # ---------------- 性质③ 求和为零
         # 先清掉折半引理留下的点：八边形链条要独占画面，否则和圆上的点糊成一团
         self.play(FadeOut(dots))
-        note.say("绕一整圈首尾相接，向量和为零", hold=3.0)
+        note.say("把这些向量首尾接起来，终点回到起点。", hold=2.3)
         omega = get_nth_roots(n)[1]
         partial = np.cumsum(omega ** np.arange(n))
         chain = VGroup()

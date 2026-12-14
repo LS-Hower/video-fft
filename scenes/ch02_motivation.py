@@ -14,7 +14,7 @@ from utils.mobjects import *
 # ================================================================ 2.1
 
 class PolynomialRepresentations(InteractiveScene):
-    """2.1 同一份信息，两种装法：系数向量 与 点值。"""
+    """2.1 多项式的系数表示与点值表示。"""
 
     COEFFS = [3, 2, 5, 1]     # 升幂：3 + 2x + 5x^2 + x^3
     XS = [0, 1, 2, 3]
@@ -28,7 +28,7 @@ class PolynomialRepresentations(InteractiveScene):
         self.play(Write(poly))
 
         note = NarrationBoard(self)
-        note.say("一个多项式，第一反应是把每一项的系数依次写下来", hold=3.2)
+        note.say("先按幂次从低到高，把系数列出来。", hold=1.9)
 
         vec = Tex(R"\begin{bmatrix} 3 \\ 2 \\ 5 \\ 1 \end{bmatrix}",
                   font_size=KEY_FORMULA, color=ACCENT)
@@ -41,9 +41,7 @@ class PolynomialRepresentations(InteractiveScene):
             stroke_width=2,
         )
         self.play(GrowArrow(down_arrow), FadeIn(vec, UP))
-        self.wait(1.2)
-
-        note.say("四个系数，就是这条多项式的全部信息", hold=2.8)
+        self.wait(0.7)
 
         # ---------------- 点值表示
         # 公式与系数收到左上角，把画面让给坐标系
@@ -62,8 +60,6 @@ class PolynomialRepresentations(InteractiveScene):
         )
         self.play(FadeIn(axes), FadeIn(axis_labels), ShowCreation(graph), run_time=2.0)
 
-        note.say("但同一条曲线，也可以只由它上面的几个点确定", hold=2.8)
-
         pts = VGroup()
         tags = VGroup()
         for x in self.XS:
@@ -75,11 +71,12 @@ class PolynomialRepresentations(InteractiveScene):
                 Tex(Rf"({x}, {y})", font_size=SMALL_LABEL, color=SUM_COLOR)
                 .next_to(d, UR, buff=0.10)
             )
-        self.play(LaggedStart(*[FadeIn(d, scale=0.6) for d in pts], lag_ratio=0.18, run_time=1.6))
-        self.play(LaggedStart(*[Write(t) for t in tags], lag_ratio=0.18, run_time=1.4))
-        self.wait(1.5)
+        self.play(LaggedStart(*[
+            AnimationGroup(FadeIn(dot, scale=0.6), FadeIn(tag))
+            for dot, tag in zip(pts, tags)
+        ], lag_ratio=0.25), run_time=1.6)
 
-        note.say("四个系数、四个点，装的是同一条曲线", hold=3.0)
+        note.say("只要横坐标互不相同，四个点就能确定一个最高三次的多项式。", hold=3.2)
 
         # ---------------- 收束：两种表示并列
         self.play(
@@ -102,10 +99,6 @@ class PolynomialRepresentations(InteractiveScene):
             Tex(R"(x_0, y_0),\ \dots,\ (x_{n-1}, y_{n-1})", font_size=LABEL, color=ODD_COLOR),
         ).arrange(DOWN, buff=0.28)
         pair = VGroup(lhs, rhs).arrange(RIGHT, buff=1.9).move_to(ORIGIN)
-        equiv = Text("同一份信息，两种装法", font=CH_FONT, font_size=LABEL, color=MUTED)
-        equiv.next_to(pair, UP, buff=0.7)
-
-        self.play(FadeIn(equiv, UP), run_time=0.8)
         self.play(
             LaggedStart(FadeIn(lhs, RIGHT), FadeIn(rhs, LEFT), lag_ratio=0.35),
             run_time=1.4,
@@ -160,7 +153,7 @@ class PolynomialMultiplication(InteractiveScene):
         times = Tex(R"\times", font_size=LABEL, color=MUTED)
         times.move_to((f_vec.get_right() + g_vec.get_left()) / 2)
 
-        note.say("两个多项式相乘，系数表示下每一对系数都要乘一次", hold=3.0)
+        note.say("左边逐对乘系数。一个有 4 项，一个有 3 项。", hold=2.4)
         self.play(
             Write(left_title),
             FadeIn(f_vec, RIGHT),
@@ -187,7 +180,7 @@ class PolynomialMultiplication(InteractiveScene):
         right_title = Text("点值表示", font=CH_FONT, font_size=LABEL, color=ODD_COLOR)
         right_title.move_to(RIGHT * 3.4 + UP * 2.6)
 
-        note.say("点值表示下，只需要把同一个点上的两个高度相乘", hold=3.0)
+        note.say("右边只乘同一个横坐标处的两个函数值。", hold=2.4)
 
         rows = VGroup(*[
             VGroup(
@@ -209,7 +202,7 @@ class PolynomialMultiplication(InteractiveScene):
         self.wait(1.0)
 
         # ---------------- 收束：渐近复杂度
-        note.say("一个是平方级，一个是线性级，差距会随规模越来越大", hold=3.0)
+        note.say("乘积最高是五次，所以右边取 6 个点就够了。", hold=2.6)
         note.clear()
 
         big_l = VGroup(
@@ -264,13 +257,11 @@ class DFTAndFFT(InteractiveScene):
         pairs.to_edge(UP, buff=1.3)
         self.play(Write(pairs))
 
-        note.say("点值表示里，每个点要同时记住横坐标和纵坐标", hold=3.0)
-
         known = Tex(R"z_k = \omega_n^{k}", font_size=LABEL, color=ROOT_COLOR)
         known.next_to(pairs, DOWN, buff=0.7)
         self.play(Write(known))
 
-        note.say("但如果横坐标固定取单位根，它完全已知，不必再存", hold=3.0)
+        note.say("取点的位置固定为单位根，只需记下函数值。", hold=2.4)
 
         values = Tex(
             R"f(z_0),\ \ f(z_1),\ \ \dots,\ \ f(z_{n-1})",
@@ -283,9 +274,7 @@ class DFTAndFFT(InteractiveScene):
             buff=0, color=MUTED, stroke_width=2,
         )
         self.play(GrowArrow(to_values), FadeIn(values, UP))
-        self.wait(1.0)
-
-        note.say("只留下这一列数，就是离散傅里叶变换（DFT）", hold=3.5)
+        self.wait(0.6)
 
         # ---------------- DFT 的定义
         note.clear()
@@ -301,19 +290,16 @@ class DFTAndFFT(InteractiveScene):
         self.wait(1.5)
 
         # ---------------- DFT 与 FFT 的分工
-        dft_tag = Text("DFT：这个变换本身", font=CH_FONT, font_size=LABEL, color=ACCENT)
-        dft_tag.next_to(dft, DOWN, buff=0.7)
-        fft_tag = Text("FFT：快速算出它的一种算法", font=CH_FONT, font_size=LABEL, color=FAST_COLOR)
-        fft_tag.next_to(dft_tag, DOWN, buff=0.45)
-
-        self.play(FadeIn(dft_tag, UP))
-        note.say("DFT 说的是「算什么」", hold=2.2)
-        self.play(FadeIn(fft_tag, UP))
-        note.say("FFT 说的是「怎么快速算」——两者不是同一个东西", hold=3.5)
+        dft_tag = VGroup(
+            Text("离散傅里叶变换", font=CH_FONT, font_size=LABEL, color=ACCENT),
+            Text("Discrete Fourier Transform (DFT)", font=EN_FONT, font_size=SMALL_LABEL, color=MUTED),
+        ).arrange(DOWN, buff=0.2).next_to(dft, DOWN, buff=0.55)
+        self.play(FadeIn(dft_tag, UP), run_time=0.5)
+        note.say("把系数变成这些点值，就是 DFT。FFT 可以加快这一步。", hold=3.0)
 
         # ---------------- 三步流程
         note.clear()
-        self.play(FadeOut(dft), FadeOut(dft_tag), FadeOut(fft_tag), run_time=0.8)
+        self.play(FadeOut(dft), FadeOut(dft_tag), run_time=0.55)
 
         stages = [
             ("f, g 系数", EVEN_COLOR),
@@ -348,18 +334,17 @@ class DFTAndFFT(InteractiveScene):
         for cost, arr in zip(costs, arrows):
             cost.next_to(arr, DOWN, buff=0.14)
 
-        note.say("把多项式相乘拆成三步：算 DFT、逐点乘、再算逆 DFT", hold=3.2)
+        note.say("先用 FFT 求点值。乘完，再用逆变换拿回系数。", hold=2.5)
         self.play(
             LaggedStart(*[FadeIn(b, UP) for b in boxes], lag_ratio=0.18, run_time=1.6),
             LaggedStart(*[GrowArrow(a) for a in arrows], lag_ratio=0.18, run_time=1.6),
         )
         self.play(LaggedStart(*[FadeIn(m, UP) for m in step_labels], lag_ratio=0.2, run_time=1.0))
-        self.wait(1.0)
-        self.play(LaggedStart(*[FadeIn(m, DOWN) for m in costs], lag_ratio=0.2, run_time=1.0))
-        self.wait(1.2)
+        self.wait(0.5)
+        self.play(LaggedStart(*[FadeIn(m, DOWN) for m in costs], lag_ratio=0.2, run_time=0.7))
 
         # ---------------- 总账
-        note.say("三步都是 n log n 量级，合起来仍然是 n log n，比平方级快", hold=3.5)
+        note.say("逐点乘只花线性时间，主要开销是求点值和还原系数。", hold=2.8)
         note.clear()
 
         total = VGroup(
@@ -373,6 +358,5 @@ class DFTAndFFT(InteractiveScene):
             Tex(R"\Theta(n^2)", font_size=LABEL, color=COST_COLOR),
         ).arrange(RIGHT, buff=0.25).next_to(total, DOWN, buff=0.3)
 
-        self.play(FadeIn(total, UP), run_time=1.0)
-        self.play(FadeIn(versus, UP), run_time=0.8)
+        self.play(FadeIn(total, UP), FadeIn(versus, UP), run_time=0.8)
         self.wait(3.0)

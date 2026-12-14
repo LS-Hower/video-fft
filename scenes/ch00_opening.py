@@ -2,7 +2,7 @@
 
 剧本只要求「快速列举较多例子、几乎不加讲解地掠过」，用来强调应用之广、间接展示
 FFT 影响之大。所以这里不展开任何一项技术：节奏靠卡片出现的密度和亮度扫描，讲解
-文字只点两句，观众想细看可以自己暂停。
+文字只在末尾提问，观众想细看可以自己暂停。
 
 卡片是 `get_placeholder()` 生成的占位符，素材到位后逐张替换成真实配图。
 """
@@ -58,17 +58,16 @@ class FTApplications(InteractiveScene):
         title_group = VGroup(title, subtitle).arrange(DOWN, buff=0.32)
         title_group.move_to(ORIGIN)
 
-        self.play(Write(title), FadeIn(subtitle, UP), run_time=1.6)
-        self.wait(1.0)
+        self.play(Write(title), FadeIn(subtitle, UP), run_time=1.1)
+        self.wait(0.5)
 
         # 标题收到顶部，把画面让给墙
         self.play(
             title_group.animate.scale(0.46).to_edge(UP, buff=0.42),
-            run_time=1.0,
+            run_time=0.7,
         )
 
         note = NarrationBoard(self)
-        note.say("它几乎藏在每一件现代技术里", hold=1.8)
 
         # ---------------- 应用墙：从中心散开，一瞬间铺满
         cards = VGroup(*[
@@ -85,7 +84,7 @@ class FTApplications(InteractiveScene):
             ], lag_ratio=0.07, run_time=1.5),
         )
         # 先让观众看清多彩的墙，再开始扫描；否则原始配色一闪就被黄色盖掉
-        self.wait(1.4)
+        self.wait(0.8)
 
         # ---------------- 亮度扫描：像点名一样挨个亮一下再复原
         self.play(
@@ -105,11 +104,11 @@ class FTApplications(InteractiveScene):
         )
 
         # ---------------- 收束：墙退成背景，浮出主题
-        note.say("音频、图像、通信、医疗、天文……背后是同一个变换", hold=3.2)
+        note.say("傅里叶变换怎么才能算得快一点？", hold=1.8)
         self.play(
             cards.animate.set_opacity(0.13).scale(0.95),
             title_group.animate.set_opacity(0.13),
-            run_time=1.2,
+            run_time=0.8,
         )
 
         note.clear()
@@ -129,5 +128,5 @@ class FTApplications(InteractiveScene):
             stroke_opacity=0.35,
         ).move_to(fft_group)
 
-        self.play(FadeIn(backing), Write(fft_cn), FadeIn(fft_en, UP), run_time=1.6)
-        self.wait(2.4)
+        self.play(FadeIn(backing), Write(fft_cn), FadeIn(fft_en, UP), run_time=1.0)
+        self.wait(2.0)

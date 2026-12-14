@@ -65,10 +65,10 @@ class RollingCode(InteractiveScene):
         step = travel / len(self.SEGMENTS)
 
         cues = [
-            "递归版：按奇偶下标拆成两半，再各自递归",
-            "合并：一次乘法同时喂出 X_k 与 X_{k+n/2}",
-            "迭代版：先位反转重排，再逐层做蝶形",
-            "三步走：DFT → 逐点相乘 → 逆 DFT",
+            "递归版按下标奇偶分组",
+            "乘一次旋转因子，一加一减",
+            "迭代版先位反转，再逐层合并",
+            "求点值 → 逐点乘 → 求系数",
         ]
 
         # 分段上滚，每段之间插一张浮窗；滚完正好停在末尾
@@ -86,7 +86,7 @@ class RollingCode(InteractiveScene):
                 self.play(FadeOut(card, DOWN), run_time=0.4)
 
         # 约定说明：这份代码的正负号与全片互为镜像
-        mirror = popup("这份代码用正号做正变换，与全片的负号约定互为镜像", color=SUM_COLOR)
+        mirror = popup("正变换：视频用负指数，代码用正指数", color=SUM_COLOR)
         mirror.to_corner(DR, buff=0.55)
         self.play(FadeIn(mirror, UP), run_time=0.6)
         self.wait(2.6)
