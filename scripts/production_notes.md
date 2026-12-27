@@ -95,6 +95,17 @@ py scripts/mux_music.py videos/preview_480p.mp4
 
 不要为贴合歌曲砍讲解。片比三首之和长就只加大中间留白；短则第三首仍从「片长 − 第三首时长」起，必要时与第二首交叠，保证片尾同时结束。
 
+## 封面与发布
+
+B 站封面由 `scenes/cover.py` 的 `BilibiliCover` 渲静帧（**不进成片 14 场**）。标题卡与单位圆往中间收，给 4:3 居中裁切留边。
+
+```bash
+python -m manimlib scenes/cover.py BilibiliCover --hd -w -s
+# 把 videos/BilibiliCover.png 拷到 assets/cover_16x9.png
+```
+
+投稿文案见 `scripts/bilibili.md`。成片用 1080p：`py scripts/preview.py -q hd --no-play` → `videos/preview_1080p.mp4`。
+
 ## 其他
 
 - 涉及人名、年份、复杂度数字时按 `AGENTS.md` §7 核查出处，查不到标 `[待核]`。

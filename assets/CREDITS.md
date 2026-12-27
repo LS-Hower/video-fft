@@ -20,10 +20,11 @@
 | `raster_images/ch00_astronomy.jpg` | [Very Large Array -- New Mexico, U.S.A. -- 2009-08.jpg](https://commons.wikimedia.org/wiki/File:Very_Large_Array_--_New_Mexico,_U.S.A._--_2009-08.jpg)，CGP Grey | CC BY 2.0 | 是（须署名） | 应用墙·射电天文 |
 | `raster_images/ch00_bigint.png` | 本仓库用 Pillow + Consolas 绘制 | 本仓库 | 是 | 应用墙·大整数；不是第三方截图 |
 | `raster_images/ch00_gnss.jpg` | [Navstar-2F.jpg](https://commons.wikimedia.org/wiki/File:Navstar-2F.jpg)，USAF | 公有领域（美国联邦政府作品） | 是 | 应用墙·卫星导航 |
+| `cover_16x9.png` | 本仓库 `scenes/cover.py` 渲出 | 本仓库 | 是 | B 站封面；背景切自 RecursionTree 代码墙 |
 
 规则：
 
-- 许可未确认的素材不进仓库。Cooley / Tukey 无自由肖像，时间线用大问号，不拿网图凑。
+- 许可未确认的素材不进仓库。Cooley 无自由肖像，时间线用 Tukey 照片并标明两人。
 - JPEG 编码走 DCT，应用墙不把 JPEG 标成 FFT。
 - 替换或增补时改 `utils/media.py` 与本表，不要在场景里写死路径。
 

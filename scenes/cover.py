@@ -18,7 +18,7 @@ class BilibiliCover(InteractiveScene):
             y_range=(-2, 2, 1),
             unit=1.15,
         )
-        plane.move_to(RIGHT * 4.15 + DOWN * 0.12)
+        plane.move_to(RIGHT * 3.45 + DOWN * 0.12)
         circle = get_unit_circle(plane, color=ROOT_COLOR, stroke_width=3.2)
         dots = get_root_dots(plane, 8, color=ACCENT, radius=0.11)
         spokes = VGroup(*[
@@ -40,7 +40,7 @@ class BilibiliCover(InteractiveScene):
         cost_new = Tex(R"\Theta(n\log n)", font_size=48, color=FAST_COLOR)
         costs = VGroup(cost_old, arrow, cost_new).arrange(RIGHT, buff=0.28)
         copy = VGroup(title, en, costs).arrange(DOWN, aligned_edge=LEFT, buff=0.32)
-        copy.move_to(LEFT * 2.55 + UP * 0.15)
+        copy.move_to(LEFT * 1.85 + UP * 0.15)
 
         backing = RoundedRectangle(
             width=copy.get_width() + 1.15,

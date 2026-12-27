@@ -4,7 +4,7 @@
 
 `scripts/manual_script.md` 是内容的事实源：章节结构、讲解要点与节奏指示都在那里，代码是它的实现。要改内容边界，先改脚本；镜头与讲解文字在实现场景时决定，脚本不预设时长、不写分镜。
 制作对齐信息（符号约定、章节 ↔ 场景映射、素材占位符、事实核查指针）见 `scripts/production_notes.md`。
-协作状态、待办与尚未拍板的决定见 `STATUS.md`；实现期踩坑与验证方法见 `docs/engineering_notes.md`。
+协作状态见 `STATUS.md`；实现期踩坑与验证方法见 `docs/engineering_notes.md`。
 本机的 `../reference/` 若存在，只是一份可选的只读资料快照，**不是项目依赖**；clone 本仓库不需要它，也不要改动其中文件。资料出处与固定 commit 见 `materials.md`。
 
 ---
@@ -35,28 +35,34 @@ python -m manimlib --version      # ManimGL v1.7.2
 ```
 ├── README.md              # 入口、上手命令
 ├── AGENTS.md              # 开发约定
-├── STATUS.md              # 当前进度、待办、未定决定
+├── STATUS.md              # 当前进度快照
 ├── docs/
 │   └── engineering_notes.md  # 实现期踩坑与验证方法
 ├── scripts/
 │   ├── manual_script.md    # 内容脚本（唯一事实源）
-│   └── production_notes.md  # 制作约定：符号、章节↔场景映射、素材占位符
+│   ├── production_notes.md  # 制作约定：符号、章节↔场景映射、封面与配乐
+│   ├── preview.py
+│   ├── mux_music.py
+│   └── bilibili.md         # B 站标题与简介
 ├── materials.md           # 参考资料出处、固定 commit、许可
 ├── requirements.txt       # 依赖（从网络安装）
 ├── custom_config.yml
 ├── utils/
 │   ├── theme.py           # 颜色 / 字号 / 中英文字体常量
 │   ├── fft.py             # 朴素 DFT、radix-2 FFT、位反转、NTT（与 np.fft 自检）
-│   └── mobjects.py        # 单位圆盘、蝴蝶图、系数表等构件工厂
+│   ├── mobjects.py        # 单位圆盘、蝴蝶图、系数表等构件工厂
+│   └── media.py           # 配图文件名登记
 ├── scenes/                # 章节 ↔ 文件名对应见 scripts/production_notes.md
 │   ├── ch00_opening.py    # 引入：FT 应用墙
 │   ├── ch01_complex.py    # 数学基础：复数几何、欧拉公式、单位根
 │   ├── ch02_motivation.py # 动机：多项式表示 / 相乘 / DFT 与 FFT
 │   ├── ch03_algorithm.py  # 算法：分组 / butterfly / 递归树
 │   ├── ch04_background.py # 其他：技术补遗 / 人文时间线
-│   └── ch05_closing.py    # 收束标题（代码只作背景）
+│   ├── ch05_closing.py    # 收束标题（代码只作背景）
+│   └── cover.py           # B 站封面静帧，不进成片 14 场
 ├── assets/
 │   ├── CREDITS.md         # 素材来源与许可登记
+│   ├── cover_16x9.png
 │   └── fft_example.cpp    # 背景板上的示例代码，不改
 └── videos/                # 渲染产物，已 gitignore
 ```
@@ -168,7 +174,7 @@ python scripts/preview.py --list                                     # 打印成
 
 ## 8. 制作流程
 
-1. 照 `scripts/manual_script.md` 写场景，不凭空加内容；需要改内容边界先改脚本。**六章场景已全部实现**（映射见 `scripts/production_notes.md`），当前阶段以复核、打磨与替换素材为主，不要重复新建章节文件；待办见 `STATUS.md`。
+1. 照 `scripts/manual_script.md` 写场景，不凭空加内容；需要改内容边界先改脚本。**六章场景已全部实现并投稿**（映射见 `scripts/production_notes.md`），不要重复新建成片章节；封面用 `scenes/cover.py`。状态见 `STATUS.md`。
 2. 先把 `utils/` 做扎实：`theme.py` 确认字体与配色可用，`fft.py` 实现并与 `np.fft` 对齐通过自检。
 3. 一次一个场景：`-l -s` 验构图 → `-l -w` 看运镜 → 最后用默认分辨率 `-w`。
 4. 场景类定名后回填 `scripts/production_notes.md` 的章节 ↔ 场景映射表，两边始终对齐。

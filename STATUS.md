@@ -1,95 +1,36 @@
 # 协作状态
 
-> 新加入的协作者先读这里，再读 `AGENTS.md`（长期约定）、
-> `scripts/manual_script.md`（内容事实源）与 `scripts/production_notes.md`（制作约定）。
->
-> 本文件是**快照**：记录进度、待办和尚未拍板的决定。下面所有待办都未认领、未按优先级
-> 排序，所有决定都**不预设结论**，由小组稍后决定。结论定下后，把长期性内容移进
-> `AGENTS.md` / `production_notes.md`，并删掉这里的对应条目。
+> 长期约定见 `AGENTS.md`，内容事实源见 `scripts/manual_script.md`，
+> 制作约定见 `scripts/production_notes.md`。本文件只记**当前快照**。
 
-## 当前进度（2026-11-22）
+## 当前进度（2026-12-28）
 
-- 六章共 **14 个场景**已全部实现，成片顺序见 `scripts/production_notes.md` 的映射表。
-  当前阶段是**复核、打磨与素材替换**，不是从零写场景；不要重复新建章节文件。
-- 全片**不配音**，讲解全部由屏幕文字承载；底部讲解统一走
-  `utils/mobjects.py` 的 `NarrationBoard`。
-- 符号统一负号约定（`sign=-1`，与 `utils/fft.py` / `np.fft` 一致），含「数学基础」章。
-  C++ 示例采用相反约定，只点明、不改代码、不混用数值。
-- 已在渲染机上产出 1080p 完整成片：1920×1080 / 30fps / 7 分 20 秒。
-  **`videos/` 不进仓库**，clone 之后需要自己渲染；命令见
-  `scripts/production_notes.md` 的「渲染与拼接」。
-- 应用墙 12 张卡和时间线三节点已换成可核许可的配图，登记在
-  `assets/CREDITS.md` / `utils/media.py`。高斯用 1840 油画；Cooley–Tukey 节点用
-  MacTutor 的 Tukey 肖像；FFTW 用字标。卡片底部和时间线旁另标领域名 / 姓名。
-- 环境仅支持 Windows，依赖由 `requirements.txt` 从网络按固定 commit 安装；
-  首次 clone 后按 `README.md` 装环境并复验三件事。
+成片已定稿并投稿哔哩哔哩。仓库：[LS-Hower/video-fft](https://github.com/LS-Hower/video-fft)。
+B 站标题与简介备份在 `scripts/bilibili.md`。
 
-文案与节奏修订前的成片各章起点（重渲染后更新）：
+- 六章 **14 个场景**，顺序见 `scripts/production_notes.md`。
+- 全片不配音，讲解走 `NarrationBoard`。投稿成片 **1080p30**，约 **7:26**。
+- 配乐在 `assets/audio/`（本地，不进 git）；`preview.py` 拼完整片后自动 mux。
+- 封面 `assets/cover_16x9.png`，由 `scenes/cover.py` 渲出（不进成片顺序）；构图按 4:3 居中裁切往中间收。
+- 配图登记在 `assets/CREDITS.md` / `utils/media.py`。Cooley–Tukey 节点用 Tukey 肖像，并标明两人。
 
-| 起点 | 章节 | 场景数 | 该章时长 |
-| --- | --- | --- | --- |
-| 0:00 | 引入：FT 应用墙 | 1 | 20s |
-| 0:20 | 数学基础 | 4 | 154s |
-| 2:54 | FFT 的动机 | 3 | 108s |
-| 4:42 | 算法：递归分治（重点） | 3 | 63s |
-| 5:45 | 其他内容（技术 / 人文） | 2 | 50s |
-| 6:35 | 收束（代码作背景） | 1 | |
+成片章节起点（投稿版）：
 
-## 待办
+| 起点 | 章节 |
+| --- | --- |
+| 0:00 | 引入：FT 应用墙 |
+| 0:21 | 数学基础 |
+| 3:15 | FFT 的动机 |
+| 4:58 | 算法：递归分治 |
+| 6:19 | 技术补遗 / 人文时间线 |
+| 7:18 | 收束 |
 
-### 内容打磨
+日常命令：`py scripts/preview.py`（480p）、`-q hd`（1080p）、封面见 `production_notes.md`。
 
-- 讲解已按跳转补台阶并润色。人文段去掉预印本；FFTW 先讲全称，再提作业名相对应。
-  待用完整成片复看阅读时间。
-- 滚动代码章已删。14 场共用一张高亮长图，只平移纵坐标。日常预览：`py scripts/preview.py`。
-- 算法章信息密度最高（`SplitEvenOdd`、`RecursionTree`）。若小组决定展开讲解，
-  这两处最经得起展开。**不预设时长，不为贴合时长砍内容。**
+## 不再跟的事项
 
-### 素材
+这些曾经待办，投稿后不再改，除非发现事实错误：
 
-- **配图已接入**：应用墙与时间线不再用占位符。若要换图，改 `utils/media.py`
-  并更新 `assets/CREDITS.md`。Cooley 本人肖像仍缺；Tukey 用 MacTutor 照片。
-- 应用卡片只写领域名（「图像处理」而非「JPEG」）是有意的：JPEG 类编码走 DCT，
-  写成 FFT 不准确。
-
-### 配乐
-
-- 三首 3Blue1Brown 配乐在 `assets/audio/`（本地，不进 git）。全片按
-  Euler's Clock → Hypothesis → 留白 → Grant's Etude 叠音，第三首结束对齐片尾。
-  `py scripts/preview.py` 拼完会自动 mux；也可 `py scripts/mux_music.py videos/preview_480p.mp4`。
-
-### 成片与交付
-
-- 1080p 成片目前只在渲染机本地，未进仓库；需要定一个共享 / 发布方式。
-- 如需其他清晰度：`-m` 720p、`--uhd` 4K；配置默认是 1080p30。换档位后
-  各段必须同分辨率同帧率才能无损拼接。
-- 是否需要章节标记、封面、固定输出文件名，尚未定。
-
-### 工程
-
-- 新协作者首次装好环境后复验三件事：能出画面、中文 `Text` 不是豆腐块、
-  `Tex` 能编译（见 `AGENTS.md` §1）。
-- 升级 `requirements.txt` 里的 manim commit 时，复验 `scenes/` 下全部场景。
-- 目前验证靠手工（`py_compile` + 渲染 + 抽帧目检），没有自动化检查。
-
-## 未确定的决定
-
-**以下全部「未定，待小组决定」**，本文件不替任何人拍板；定下后把结论写进对应长期文档。
-
-| 议题 | 现状 | 需要决定的 | 影响 |
-| --- | --- | --- | --- |
-| 是否调整整体节奏 | 成片约 7 分钟量级 | 是否展开算法章、是否设任何时长目标 | 影响多章 `wait`；须遵守「不预设时长、不削足适履」 |
-| 是否出其他清晰度 | 已有 1080p 与 480p 预览 | 是否需要 720p / 4K 版 | 渲染耗时与文件体积；4K 在部分设备上播放不流畅 |
-| 成片如何共享 | 只有本机文件 | GitHub Release / 网盘 / 视频平台，是否配封面与章节标记 | 决定要不要把成片纳入版本管理或另设流程 |
-| 真实素材用哪些 | 已接入 Commons / MacTutor / 自制图，见 CREDITS | 是否替换 FFTW 字标 | Cooley–Tukey 节点用 Tukey 肖像 |
-| 分工方式 | 未分配 | 谁负责哪几章、如何同步改动 | 影响是否要拆分支 / 约定 review 流程 |
-| 是否引入自动化检查 | 纯手工验证 | 是否加 CI 做语法检查或低清冒烟渲染 | 需要额外环境与维护成本 |
-
-## 协作方式
-
-- 改**内容边界**先改 `scripts/manual_script.md`（该文件由小组共同认可），再动场景代码。
-- 改**长期约定**写 `AGENTS.md`；改**制作对齐信息**（符号、章节映射、素材约定）
-  写 `scripts/production_notes.md`；**当前状态与待办**写本文件。
-- 实现期踩到的 API 坑与验证方法记在 `docs/engineering_notes.md`，避免重复试错；
-  确认属于长期规范后再提炼进 `AGENTS.md` §4。
-- 渲染产物只落在 `videos/`，不进 commit。
+- 不为贴合配乐砍讲解；1080p 够用，不再出 4K。
+- Cooley 本人无自由肖像，保持「图为 Tukey」，不补网图。
+- 不做 CI / 720p / 把成片推进 git。
