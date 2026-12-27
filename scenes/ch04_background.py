@@ -107,5 +107,6 @@ class HumanStory(InteractiveScene):
                     "同一套变换，在不同处理器上走不同的分解，所以叫 Fastest Fourier Transform in the West。",
                     hold=3.8,
                 )
+                note.say("作业名叫东半球最强傅里叶分析师，和这个名字相对应。", hold=3.2)
 
         self.wait(1.6)

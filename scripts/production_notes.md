@@ -68,7 +68,7 @@ ffmpeg -f concat -safe 0 -i videos/concat.txt -c copy videos/fft_full_hd.mp4
 ## 素材占位符
 
 - 目录沿用 `custom_config.yml`：`assets/raster_images/`（配图、肖像）、`assets/vector_images/`、`assets/data/`。仓库用 `.gitkeep` 占位，clone 后直接可用。
-- 不放假图进仓库：占位符是虚线边框矩形 + 居中文字「素材名 / 待补」，由 `utils/mobjects.py` 的 `get_placeholder()` 生成；素材到位后替换为 `ImageMobject(path)`。场景里不硬写素材路径。
+- 不放假图进仓库：占位符是虚线边框矩形 + 居中文字「素材名 / 待补」，由 `utils/mobjects.py` 的 `get_placeholder()` 生成。换成真图时占位文字会没掉，须在图旁另加姓名或领域名（时间线、应用墙都要），和找图一起做。场景里不硬写素材路径。
 - 命名 `<章节>_<用途>_<序号>.png`（如 `ch00_ft_app_01.png`），肖像 `portrait_<姓>.png`。
 - `assets/CREDITS.md` 记每个正式素材的来源 URL、许可与商用状态；public 仓库里许可未确认的素材一律保持占位符、不进 commit。
 

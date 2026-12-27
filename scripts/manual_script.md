@@ -108,7 +108,7 @@
 ### 人文部分
 
 - FFT 思想从高斯到现代的重新发明之路（高斯未发表 → Cooley–Tukey 发表）。
-- FFTW：针对具体机器自动挑选计算方案；全称 Fastest Fourier Transform in the West。作业名对仗不进成片，听起来突兀。
+- FFTW：针对具体机器自动挑选计算方案；全称 Fastest Fourier Transform in the West。先讲清全称，再提作业名「东半球最强傅里叶分析师」和它相对应。
 - 近年预印本上界**不讲**。省下的停留时间用来把 FFTW 说完整。
 
 ## 收束
