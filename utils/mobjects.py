@@ -11,6 +11,7 @@ import numpy as np
 
 from utils.theme import *
 from utils.fft import roots_of_unity
+from utils.media import STORY_MEDIA
 
 
 # ------------------------------------------------------------------ 复平面
@@ -130,7 +131,107 @@ def get_root_labels(plane, n: int, sign: float = -1.0, color=ROOT_COLOR, font_si
     return labels
 
 
-# ------------------------------------------------------------------ 素材占位
+# ------------------------------------------------------------------ 素材占位 / 配图
+
+def get_cover_image(filename: str, width: float, height: float):
+    """按卡片比例从中心裁切，铺满 width × height。"""
+    img = ImageMobject(filename, height=height)
+    pw, ph = img.get_source_size()
+    src_aspect = pw / float(ph)
+    box_aspect = width / height
+    if src_aspect > box_aspect:
+        frac = box_aspect / src_aspect
+        x0 = (1.0 - frac) / 2.0
+        coords = [(x0, 0.0), (x0, 1.0), (x0 + frac, 0.0), (x0 + frac, 1.0)]
+    else:
+        frac = src_aspect / box_aspect
+        y0 = (1.0 - frac) / 2.0
+        coords = [(0.0, y0), (0.0, y0 + frac), (1.0, y0), (1.0, y0 + frac)]
+    with img.data.being_written() as data:
+        data["im_coords"][:] = coords
+    img.set_width(width, stretch=True)
+    img.set_height(height, stretch=True)
+    return img
+
+
+def get_contain_image(filename: str, width: float, height: float):
+    """整图缩进框内，不裁切。"""
+    img = ImageMobject(filename, height=height)
+    if img.get_width() > width:
+        img.set_width(width)
+    if img.get_height() > height:
+        img.set_height(height)
+    return img
+
+
+def get_picture_card(
+    filename: str,
+    width: float,
+    height: float,
+    color,
+    label: str,
+    sub_label: str,
+):
+    """应用墙一张卡：铺满配图 + 底部领域名。第 0 个子物体是描边框，扫描动画用。"""
+    frame = RoundedRectangle(
+        width=width,
+        height=height,
+        corner_radius=0.12,
+        fill_color=BLACK,
+        fill_opacity=1,
+        stroke_color=color,
+        stroke_width=1.8,
+    )
+    picture = get_cover_image(filename, width - 0.05, height - 0.05)
+    picture.move_to(frame)
+    bar = Rectangle(
+        width=width,
+        height=0.42,
+        fill_color=BLACK,
+        fill_opacity=0.72,
+        stroke_width=0,
+    )
+    bar.move_to(frame.get_bottom() + UP * 0.21)
+    title = Text(label, font=CH_FONT, font_size=SMALL_LABEL, color=WHITE)
+    sub = Text(sub_label, font=EN_FONT, font_size=TINY, color=GREY_B)
+    body = VGroup(title, sub).arrange(DOWN, buff=0.04)
+    max_width = width - 0.22
+    if body.get_width() > max_width:
+        body.scale(max_width / body.get_width())
+    body.move_to(bar)
+    return Group(frame, picture, bar, body)
+
+
+def get_story_portrait(who: str, width: float, height: float, color):
+    """时间线节点图：高斯肖像 / 问号 / FFTW 字标。姓名在场景里另标。"""
+    spec = STORY_MEDIA[who]
+    fill = "#e6e6e6" if spec.get("light") else BLACK
+    frame = RoundedRectangle(
+        width=width,
+        height=height,
+        corner_radius=0.10,
+        fill_color=fill,
+        fill_opacity=1,
+        stroke_color=color,
+        stroke_width=1.6,
+    )
+    inner_w, inner_h = width - 0.10, height - 0.10
+    if spec["kind"] == "mark":
+        art = Text("?", font=EN_FONT, font_size=HEADING * 2.2, color=color)
+        if art.get_height() > inner_h * 0.82:
+            art.scale(inner_h * 0.82 / art.get_height())
+    elif spec["kind"] == "vector":
+        art = SVGMobject(spec["file"])
+        scale = min(inner_w * 0.88 / art.get_width(), inner_h * 0.88 / art.get_height())
+        art.scale(scale)
+        art.set_color("#1a1a1a")
+    elif spec.get("fit") == "contain":
+        art = get_contain_image(spec["file"], inner_w * 0.92, inner_h * 0.82)
+    else:
+        art = get_cover_image(spec["file"], inner_w, inner_h)
+    art.move_to(frame)
+    return Group(frame, art)
+
 
 def get_placeholder(
     name: str,
@@ -143,9 +244,8 @@ def get_placeholder(
 ):
     """素材占位符：虚线圆角框 + 居中文字。
 
-    约定见 `scripts/production_notes.md`：不往仓库里放假图，占位符本身就是可见的
-    「待补」标记。素材到位后把整个 mobject 换成 `ImageMobject(path)` 即可，调用处
-    的结构（位置、尺寸、动画）不用改。
+    约定见 `scripts/production_notes.md`：许可未确认时用占位符。已确认的配图走
+    `get_picture_card` / `get_story_portrait`。
 
     `label` 省略时显示「<name> / 待补」；`sub_label` 是第二行（英文名、来源等）。
     """

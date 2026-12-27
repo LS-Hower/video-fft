@@ -86,10 +86,16 @@ class HumanStory(InteractiveScene):
 
         for (year, who, what), x, color, comment in zip(EVENTS, xs, colors, comments):
             dot = Dot(RIGHT * x + UP * 0.45, radius=0.08, fill_color=color, stroke_width=0)
-            portrait = get_placeholder(
-                f"portrait_{who}", width=1.15, height=1.45, color=color,
-                label=who, font_size=TINY,
-            ).move_to(RIGHT * x + UP * 1.85)
+            box_w, box_h = (1.20, 1.50)
+            if who == "FFTW":
+                box_w, box_h = (1.70, 1.05)
+            portrait = get_story_portrait(
+                who, width=box_w, height=box_h, color=color,
+            ).move_to(RIGHT * x + UP * 1.95)
+            who_text = Text(who, font=CH_FONT, font_size=SMALL_LABEL, color=color)
+            if who_text.get_width() > 2.6:
+                who_text.scale(2.6 / who_text.get_width())
+            who_text.next_to(portrait, DOWN, buff=0.16)
 
             year_tex = Text(year, font=CH_FONT, font_size=LABEL, color=color).next_to(dot, DOWN, buff=0.28)
             what_text = Text(what, font=CH_FONT, font_size=SMALL_LABEL, color=GREY_B)
@@ -98,7 +104,8 @@ class HumanStory(InteractiveScene):
                 what_text.scale(2.7 / what_text.get_width())
 
             self.play(
-                FadeIn(portrait, UP), FadeIn(dot, scale=0.5),
+                FadeIn(portrait, UP), FadeIn(who_text, UP),
+                FadeIn(dot, scale=0.5),
                 FadeIn(year_tex), FadeIn(what_text, UP), run_time=0.7,
             )
             note.say(comment, hold=3.4)

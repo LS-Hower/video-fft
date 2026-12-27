@@ -219,6 +219,9 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
+# Local Commons dump, not the installed assets
+assets/raster_images/_review/
+
 # Manim render output
 videos/
 latex_cache/

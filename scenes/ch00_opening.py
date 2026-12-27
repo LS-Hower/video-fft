@@ -4,7 +4,7 @@
 FFT 影响之大。所以这里不展开任何一项技术：节奏靠卡片出现的密度和亮度扫描，讲解
 文字只在末尾提问，观众想细看可以自己暂停。
 
-卡片是 `get_placeholder()` 生成的占位符，素材到位后逐张替换成真实配图。
+卡片用 `get_picture_card()`：配图铺满，底部叠领域名。
 """
 
 from manimlib import *
@@ -12,6 +12,7 @@ import numpy as np
 
 from utils.theme import *
 from utils.mobjects import *
+from utils.media import APP_RASTER
 
 
 # (中文领域, 英文/缩写)
@@ -39,10 +40,10 @@ CARD_H = 1.34
 
 
 def get_app_card(cn: str, en: str, color):
-    """一张应用卡片：虚线框 + 中文领域名 + 英文缩写。"""
-    return get_placeholder(
-        cn, width=CARD_W, height=CARD_H, color=color,
-        label=cn, sub_label=en, font_size=LABEL,
+    """一张应用卡片：配图 + 底部中文领域名 / 英文缩写。"""
+    return get_picture_card(
+        APP_RASTER[en], width=CARD_W, height=CARD_H, color=color,
+        label=cn, sub_label=en,
     )
 
 
@@ -72,7 +73,7 @@ class FTApplications(InteractiveScene):
         note = NarrationBoard(self)
 
         # ---------------- 应用墙：从中心散开，一瞬间铺满
-        cards = VGroup(*[
+        cards = Group(*[
             get_app_card(cn, en, WALL_COLORS[i % len(WALL_COLORS)])
             for i, (cn, en) in enumerate(APP_WALL)
         ])

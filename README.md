@@ -31,5 +31,5 @@ py scripts/preview.py --scene Finale
 - 实现期踩坑与验证方法：[`docs/engineering_notes.md`](docs/engineering_notes.md)
 - 参考资料出处、固定 commit 与许可：[`materials.md`](materials.md)
 
-六章共 14 个场景已实现，当前阶段是复核、打磨与素材替换；进度与待办见 `STATUS.md`。
+六章共 14 个场景已实现；应用墙与时间线配图已接入。进度与待办见 `STATUS.md`。
 渲染产物落在 `videos/`，不进 commit，成片需自行渲染。
