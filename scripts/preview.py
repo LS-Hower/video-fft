@@ -9,7 +9,7 @@
 
     py scripts/preview.py
     py scripts/preview.py -q hd
-    py scripts/preview.py --scene RollingCode
+    py scripts/preview.py --scene Finale
     py scripts/preview.py --last-frame
 """
 
@@ -178,7 +178,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--scene",
         metavar="CLASS",
-        help="只渲一个场景类（例如 RollingCode）",
+        help="只渲一个场景类（例如 Finale）",
     )
     parser.add_argument(
         "--last-frame",

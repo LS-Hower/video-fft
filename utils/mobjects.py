@@ -15,7 +15,6 @@ from utils.theme import *
 from utils.fft import roots_of_unity
 
 CODE_PATH = Path(__file__).resolve().parent.parent / "assets" / "fft_example.cpp"
-NBSP = "\u00a0"
 
 
 # ------------------------------------------------------------------ 复平面
@@ -266,15 +265,6 @@ def get_readout(
 
 # ------------------------------------------------------------------ 代码（展示 / 背景墙）
 
-def format_code_line(raw: str) -> str:
-    """Pango ``Text`` 会丢掉行首 U+0020，缩进改成不换行空格才能保住。"""
-    if not raw.strip():
-        return NBSP
-    expanded = raw.expandtabs(4).rstrip()
-    n = len(expanded) - len(expanded.lstrip(" "))
-    return NBSP * n + expanded.lstrip(" ")
-
-
 def get_code_lines(
     font_size=10,
     color=GREY_B,
@@ -282,15 +272,37 @@ def get_code_lines(
     n_lines=None,
     path: Path | None = None,
 ):
-    """逐行 ``Text``，缩进已换成 NBSP。不要用 manimgl 的 Code / MarkupText。"""
+    """逐行 ``Text`` + 透明占位矩形当缩进。
+
+    不要用 manimgl 的 Code / MarkupText（换行会竖排）。也不要把缩进写成空格或
+    NBSP：Pango 不给它们宽度，随后 ``arrange(..., aligned_edge=LEFT)`` 会把每行
+    第一个可见字对齐，缩进看起来就像丢了。等宽空位用看不见的矩形撑出来。
+    """
     src = (path or CODE_PATH).read_text(encoding="utf-8").splitlines()
     chunk = src[start:] if n_lines is None else src[start:start + n_lines]
-    lines = VGroup(*[
-        Text(format_code_line(ln), font=EN_FONT, font_size=font_size, color=color)
-        for ln in chunk
-    ])
-    lines.arrange(DOWN, aligned_edge=LEFT, buff=0.045)
-    return lines
+    # 全局 text.alignment 是 CENTER；代码必须 LEFT，否则每行在自己的画布里居中。
+    em = Text("0", font=EN_FONT, font_size=font_size, alignment="LEFT").get_width()
+    rows = VGroup()
+    for raw in chunk:
+        expanded = raw.expandtabs(4).rstrip()
+        indent = len(expanded) - len(expanded.lstrip(" ")) if expanded.strip() else 0
+        body_src = expanded.lstrip(" ") if expanded.strip() else "x"
+        body = Text(body_src, font=EN_FONT, font_size=font_size, color=color, alignment="LEFT")
+        if not expanded.strip():
+            body.set_opacity(0)
+        if indent:
+            pad = Rectangle(
+                width=indent * em,
+                height=max(body.get_height(), 1e-3),
+                stroke_width=0,
+                fill_opacity=0,
+            )
+            row = VGroup(pad, body).arrange(RIGHT, buff=0)
+        else:
+            row = body
+        rows.add(row)
+    rows.arrange(DOWN, aligned_edge=LEFT, buff=0.045)
+    return rows
 
 
 def get_code_wallpaper(

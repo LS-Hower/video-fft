@@ -54,10 +54,10 @@ python -m manimlib --version      # ManimGL v1.7.2
 │   ├── ch02_motivation.py # 动机：多项式表示 / 相乘 / DFT 与 FFT
 │   ├── ch03_algorithm.py  # 算法：分组 / butterfly / 递归树
 │   ├── ch04_background.py # 其他：技术补遗 / 人文时间线
-│   └── ch05_closing.py    # 代码展示
+│   └── ch05_closing.py    # 收束标题（代码只作背景）
 ├── assets/
 │   ├── CREDITS.md         # 素材来源与许可登记
-│   └── fft_example.cpp    # 结尾滚动的示例代码
+│   └── fft_example.cpp    # 背景板上的示例代码，不改
 └── videos/                # 渲染产物，已 gitignore
 ```
 
@@ -79,7 +79,7 @@ python -m manimlib scenes/ch01_complex.py -a -l -w                    # 整文�
 python -m manimlib scenes/ch01_complex.py SceneX -w -n 3,6            # 只渲染第 3~6 个动画
 python scripts/preview.py                                            # 480p 全片并打开（无 manimlib 时自动改用 .venv）
 python scripts/preview.py -q hd                                      # 1080p
-python scripts/preview.py --scene RollingCode                        # 只渲一场
+python scripts/preview.py --scene Finale                             # 只渲一场
 python scripts/preview.py --last-frame                               # 只出末帧 PNG
 python scripts/preview.py --list                                     # 打印成片顺序
 ```

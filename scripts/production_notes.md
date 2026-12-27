@@ -13,7 +13,7 @@
 | 求和引理 | $\sum_{k=0}^{n-1}(\omega_n^{j})^{k} = 0 \quad (j \not\equiv 0 \bmod n)$ |
 | 全称 | DFT = 离散傅里叶变换 / Discrete Fourier Transform；FFT = 快速傅里叶变换 / Fast Fourier Transform（首次出现写中英文全名） |
 
-视频统一采用上表约定（与 `utils/fft.py`、`np.fft` 一致），画面上的 DFT/FFT 数值一律由 `utils/fft.py` 现算并与 `np.fft` 对照通过。`assets/fft_example.cpp` 采用相反约定（默认 $\mathrm{e}^{+2\pi\mathrm{i}/n}$ 作正变换），其内部自洽、结果等价；代码展示时用浮窗点明，不要改代码也不要混用两套数值。**全片（含「数学基础」章）统一用负号 `sign=-1`**，点集与逆时针编号完全相同、仅 ω^k 的编号方向相反，几何演示无损。剧本里「折半引理、消去引理等」是举例，讲解按上表式子说清性质即可，不强行贴术语名。
+视频统一采用上表约定（与 `utils/fft.py`、`np.fft` 一致），画面上的 DFT/FFT 数值一律由 `utils/fft.py` 现算并与 `np.fft` 对照通过。`assets/fft_example.cpp` 采用相反约定（默认 $\mathrm{e}^{+2\pi\mathrm{i}/n}$ 作正变换），其内部自洽、结果等价。不要改这份代码；只作淡背景，不要对着两套符号做对照课。**全片（含「数学基础」章）统一用负号 `sign=-1`**，点集与逆时针编号完全相同、仅 ω^k 的编号方向相反，几何演示无损。剧本里「折半引理、消去引理等」是举例，讲解按上表式子说清性质即可，不强行贴术语名。
 
 ## 章节 ↔ 场景文件
 
@@ -24,7 +24,7 @@
 | FFT 的动机（多项式表示 / 相乘 / DFT 与 FFT） | `scenes/ch02_motivation.py` | `PolynomialRepresentations` `PolynomialMultiplication` `DFTAndFFT` |
 | 算法：递归分治 | `scenes/ch03_algorithm.py` | `SplitEvenOdd` `ButterflyCombine` `RecursionTree`（视频重点） |
 | 其他内容（技术 / 人文） | `scenes/ch04_background.py` | `TechRecap` `HumanStory`（从简） |
-| 代码展示 | `scenes/ch05_closing.py` | `RollingCode` |
+| 收束 | `scenes/ch05_closing.py` | `Finale` |
 
 场景类在文件中的排列顺序 = 成片顺序；类定名后回填本表。
 
@@ -38,12 +38,12 @@
 ```bash
 python scripts/preview.py                  # 默认 480p 全片
 python scripts/preview.py -q hd
-python scripts/preview.py --scene RollingCode
+python scripts/preview.py --scene Finale
 python scripts/preview.py --last-frame
 ```
 
-`assets/fft_example.cpp` 不改。正文滚动走 `get_code_lines()`（行首空格换成 NBSP，否则
-Pango 会吃掉缩进）；开场收束、蝶形、代码章结尾用 `get_code_wallpaper()` 作淡背景。
+`assets/fft_example.cpp` 不改。开场收束、蝶形、片尾用 `get_code_wallpaper()` 作淡背景。
+缩进用透明矩形按等宽字宽撑开，不用空格/NBSP（Pango 给它们零宽度）。
 
 单场与整章（低清预览）：
 
@@ -81,5 +81,4 @@ ffmpeg -f concat -safe 0 -i videos/concat.txt -c copy videos/fft_full_hd.mp4
 ## 其他
 
 - 涉及人名、年份、复杂度数字时按 `AGENTS.md` §7 核查出处，查不到标 `[待核]`。
-- 已知问题：代码展示章把 223 行一次铺满一屏、字号 10，1080p 下锐利但偏小。
-  是否重排属未定决定，见 `STATUS.md`；在拍板前不要改 `scenes/ch05_closing.py` 的节奏。
+- 代码不再作为滚动主体；只作背景板。

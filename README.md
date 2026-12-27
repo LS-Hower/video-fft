@@ -17,7 +17,7 @@ python -m manimlib --version      # ManimGL v1.7.2
 # 预览会自动改用 .venv 里的 Python，用系统的 py 直接跑即可
 py scripts/preview.py
 py scripts/preview.py -q hd
-py scripts/preview.py --scene RollingCode
+py scripts/preview.py --scene Finale
 ```
 
 依赖全部从网络安装：manimgl 由 `requirements.txt` 从 GitHub 下载固定 commit `fafa083` 的源码安装（出处见 `materials.md`）。**不需要**本机存在 `reference/` 目录。
