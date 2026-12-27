@@ -77,6 +77,7 @@ class PolynomialRepresentations(InteractiveScene):
         ], lag_ratio=0.25), run_time=1.6)
 
         note.say("只要横坐标互不相同，四个点就能确定一个最高三次的多项式。", hold=3.2)
+        note.say("系数方便书写，点值方便相乘。后面要加速的，是这两种表示之间的转换。", hold=3.4)
 
         # ---------------- 收束：两种表示并列
         self.play(
@@ -103,7 +104,8 @@ class PolynomialRepresentations(InteractiveScene):
             LaggedStart(FadeIn(lhs, RIGHT), FadeIn(rhs, LEFT), lag_ratio=0.35),
             run_time=1.4,
         )
-        self.wait(3.0)
+        note.say("按定义求 n 个点，每个点都要看遍 n 个系数，转换仍是平方次。", hold=3.4)
+        self.wait(1.2)
 
 
 # ================================================================ 2.2
@@ -203,6 +205,7 @@ class PolynomialMultiplication(InteractiveScene):
 
         # ---------------- 收束：渐近复杂度
         note.say("乘积最高是五次，所以右边取 6 个点就够了。", hold=2.6)
+        note.say("点值相乘是线性的。按定义把系数变成点值，却仍是平方次。", hold=3.2)
         note.clear()
 
         big_l = VGroup(
@@ -261,7 +264,7 @@ class DFTAndFFT(InteractiveScene):
         known.next_to(pairs, DOWN, buff=0.7)
         self.play(Write(known))
 
-        note.say("取点的位置固定为单位根，只需记下函数值。", hold=2.4)
+        note.say("取点的位置固定为单位根，横坐标不必再写。剩下的就是在这些根上求值。", hold=3.2)
 
         values = Tex(
             R"f(z_0),\ \ f(z_1),\ \ \dots,\ \ f(z_{n-1})",
@@ -276,18 +279,25 @@ class DFTAndFFT(InteractiveScene):
         self.play(GrowArrow(to_values), FadeIn(values, UP))
         self.wait(0.6)
 
-        # ---------------- DFT 的定义
+        # ---------------- DFT 的定义：先求值，再写成求和
+        note.clear()
+        eval_as = Tex(R"X_k = f(\omega_n^k)", font_size=LABEL, color=WHITE)
+        eval_as.next_to(values, DOWN, buff=0.45)
+        self.play(Write(eval_as))
+        note.say("离散傅里叶变换，就是把系数送到 n 个单位根上。", hold=3.0)
         note.clear()
         dft = Tex(R"X_k = \sum_{m=0}^{n-1} x_m\,\omega_n^{km}",
                   font_size=KEY_FORMULA, color=ACCENT)
-        dft.next_to(values, DOWN, buff=0.8)
+        dft.next_to(eval_as, DOWN, buff=0.55)
         self.play(Write(dft))
+        note.say("把多项式在第 k 个根上展开，系数就是求和里的 x_m。", hold=3.2)
         self.play(
             FadeOut(pairs), FadeOut(known), FadeOut(values), FadeOut(to_values),
+            FadeOut(eval_as),
             dft.animate.move_to(UP * 1.8),
             run_time=1.2,
         )
-        self.wait(1.5)
+        self.wait(1.2)
 
         # ---------------- DFT 与 FFT 的分工
         dft_tag = VGroup(
@@ -295,7 +305,8 @@ class DFTAndFFT(InteractiveScene):
             Text("Discrete Fourier Transform (DFT)", font=EN_FONT, font_size=SMALL_LABEL, color=MUTED),
         ).arrange(DOWN, buff=0.2).next_to(dft, DOWN, buff=0.55)
         self.play(FadeIn(dft_tag, UP), run_time=0.5)
-        note.say("把系数变成这些点值，就是 DFT。FFT 可以加快这一步。", hold=3.0)
+        note.say("按这个求和式，每个输出都要看遍 n 个系数。n 个输出，便是平方。", hold=3.2)
+        note.say("快速傅里叶变换是算 DFT 和逆 DFT 的算法，不是另一种变换。", hold=3.2)
 
         # ---------------- 三步流程
         note.clear()
@@ -334,7 +345,7 @@ class DFTAndFFT(InteractiveScene):
         for cost, arr in zip(costs, arrows):
             cost.next_to(arr, DOWN, buff=0.14)
 
-        note.say("先用 FFT 求点值。乘完，再用逆变换拿回系数。", hold=2.5)
+        note.say("多项式相乘可以改道：先变点值，逐点乘完，再变回系数。", hold=3.2)
         self.play(
             LaggedStart(*[FadeIn(b, UP) for b in boxes], lag_ratio=0.18, run_time=1.6),
             LaggedStart(*[GrowArrow(a) for a in arrows], lag_ratio=0.18, run_time=1.6),

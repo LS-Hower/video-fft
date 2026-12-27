@@ -84,7 +84,8 @@ class FTApplications(InteractiveScene):
             ], lag_ratio=0.07, run_time=1.5),
         )
         # 先让观众看清多彩的墙，再开始扫描；否则原始配色一闪就被黄色盖掉
-        self.wait(0.8)
+        note.say("这些领域都要把信号拆成不同频率。真正反复要算的，是离散傅里叶变换。", hold=3.2)
+        self.wait(0.4)
 
         # ---------------- 亮度扫描：像点名一样挨个亮一下再复原
         self.play(
@@ -133,4 +134,5 @@ class FTApplications(InteractiveScene):
         ).move_to(fft_group)
 
         self.play(FadeIn(backing), Write(fft_cn), FadeIn(fft_en, UP), run_time=1.0)
-        self.wait(2.0)
+        note.say("它是算离散傅里叶变换的分治算法，把平方代价降到 n log n。", hold=3.4)
+        self.wait(0.8)

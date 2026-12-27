@@ -1,11 +1,6 @@
 """其他内容：技术补遗与人文脉络。
 
-剧本明确这部分「较为简略」：
-- 技术部分：三个公式速览留给观众暂停看，另外三个话题
-  用极简练的几句话一带而过。
-- 人文部分：FFT 从高斯到现代的重新发明之路、FFTW、近年新进展。
-
-所以这里刻意不做深挖，靠停留时间和信息密度控制节奏。
+剧本这部分仍较简略，但每条要能读完、知道它和主线的关系。
 """
 
 from manimlib import *
@@ -13,8 +8,6 @@ from manimlib import *
 from utils.theme import *
 from utils.mobjects import *
 
-
-# ================================================================ 4.1
 
 def term_row(cn, tex, color, font_size=BODY):
     """一行「中文名 + 公式」。"""
@@ -25,78 +18,91 @@ def term_row(cn, tex, color, font_size=BODY):
 
 
 class TechRecap(InteractiveScene):
-    """4.1 技术补遗：推导快速贴屏，话题一句话带过。"""
+    """4.1 技术补遗：公式留下阅读时间，话题用完整句子带过。"""
 
     def construct(self):
         note = NarrationBoard(self)
 
-        # ---------------- 三个推导，快速贴屏
         derivations = VGroup(
             term_row("逆 DFT", R"x_m = \frac{1}{n}\sum_{k=0}^{n-1} X_k\,\omega_n^{-km}", ACCENT),
             term_row("递归式", R"T(n) = 2T\left(\tfrac{n}{2}\right) + \Theta(n)\ \Rightarrow\ \Theta(n\log n)", FAST_COLOR),
             term_row("蝶形总数（层数 × 每层个数）", R"\log_2 n\ \times\ \frac{n}{2}", ROOT_COLOR),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.55)
-        derivations.move_to(UP * 0.3)
+        derivations.move_to(UP * 0.55)
 
-        for row in derivations:
-            self.play(FadeIn(row, RIGHT), run_time=0.6)
-            self.wait(2.4)
+        notes = [
+            "正变换把系数变成点值。逆变换把旋转方向反过来，再除以 n。",
+            "两个半规模子问题，每层合并是线性，所以总代价是 n log n。",
+            "每一层做 n 分之二次旋转乘法，一共 log n 层。",
+        ]
+        for row, line in zip(derivations, notes):
+            note.say(line, hold=3.2)
+            self.play(FadeIn(row, RIGHT), run_time=0.7)
+            self.wait(2.2)
+        note.clear()
         self.play(FadeOut(derivations, DOWN), run_time=0.5)
 
-        # ---------------- 三个话题，各一句话
         topics = VGroup(
-            Text("DFT 在有限长序列的频谱上等间隔取样", font=CH_FONT, font_size=SMALL_LABEL, color=MUTED),
-            Text("快速数论变换（NTT）用模运算中的单位根，避开浮点误差", font=CH_FONT,
+            Text("DFT 是连续傅里叶变换在频率上的等间隔取样", font=CH_FONT,
+                 font_size=SMALL_LABEL, color=MUTED),
+            Text("快速数论变换（NTT）把单位根换成模意义下的原根", font=CH_FONT,
                  font_size=SMALL_LABEL, color=ACCENT),
             term_row("大整数乘法", R"\Theta(n\log n\log\log n)\ \to\ \Theta(n\log n)", SUM_COLOR, SMALL_LABEL),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.6)
-        topics.move_to(UP * 0.2)
+        ).arrange(DOWN, aligned_edge=LEFT, buff=0.55)
+        topics.move_to(UP * 0.35)
 
-        self.play(LaggedStart(*[FadeIn(t, RIGHT) for t in topics], lag_ratio=0.3, run_time=1.2))
-        self.wait(3.5)
+        self.play(LaggedStart(*[FadeIn(t, RIGHT) for t in topics], lag_ratio=0.35, run_time=1.6))
+        note.say("离散是连续傅里叶变换在等间隔频率上取样。", hold=3.0)
+        note.say("NTT 把单位根换成模意义下的原根，全程整数，没有浮点误差。", hold=3.4)
         note.say("大整数乘法数的是位运算。FFT 里的一次乘法可能要处理很多位。", hold=3.6)
+        self.wait(1.2)
 
-
-# ================================================================ 4.2
 
 EVENTS = [
     ("1805", "高斯", "写下早期做法，未发表"),
     ("1965", "Cooley–Tukey", "重新提出并发表"),
     ("1997", "FFTW", "按机器选计算方案"),
-    ("今天", "仍在演进", "学习方法开始参与"),
+    ("2026", "上界研究", "预印本，尚待评议"),
 ]
 
 
 class HumanStory(InteractiveScene):
-    """4.2 人文脉络：一条时间线，四个节点。"""
+    """4.2 人文脉络：一条时间线，四个节点，各补一句。"""
 
     def construct(self):
+        note = NarrationBoard(self)
         line = Line(LEFT * 5.6, RIGHT * 5.6, stroke_color=MUTED, stroke_width=2)
-        line.move_to(UP * 0.2)
+        line.move_to(UP * 0.45)
         self.play(ShowCreation(line), run_time=1.0)
 
         xs = [-4.4, -1.5, 1.4, 4.4]
         colors = [MUTED, ACCENT, FAST_COLOR, ROOT_COLOR]
+        comments = [
+            "分治的想法比电子计算机早一个半世纪，只是当时没有发表。",
+            "1965 年写出来，才成为标准算法。",
+            "作业名叫东半球最强傅里叶分析师，对应 Fastest Fourier Transform in the West。",
+            "精确运算模型允许任意大中间系数。上界来自预印本，尚待评议。",
+        ]
 
-        for (year, who, what), x, color in zip(EVENTS, xs, colors):
-            dot = Dot(RIGHT * x + UP * 0.2, radius=0.08, fill_color=color, stroke_width=0)
-
-            # 人物肖像用占位符，素材到位后整块换成 ImageMobject
+        for (year, who, what), x, color, comment in zip(EVENTS, xs, colors, comments):
+            dot = Dot(RIGHT * x + UP * 0.45, radius=0.08, fill_color=color, stroke_width=0)
             portrait = get_placeholder(
                 f"portrait_{who}", width=1.15, height=1.45, color=color,
                 label=who, font_size=TINY,
-            ).move_to(RIGHT * x + UP * 1.6)
+            ).move_to(RIGHT * x + UP * 1.85)
 
-            year_tex = Text(year, font=CH_FONT, font_size=LABEL, color=color).next_to(dot, DOWN, buff=0.3)
+            year_tex = Text(year, font=CH_FONT, font_size=LABEL, color=color).next_to(dot, DOWN, buff=0.28)
             what_text = Text(what, font=CH_FONT, font_size=SMALL_LABEL, color=GREY_B)
-            what_text.next_to(year_tex, DOWN, buff=0.3)
+            what_text.next_to(year_tex, DOWN, buff=0.24)
             if what_text.get_width() > 2.7:
                 what_text.scale(2.7 / what_text.get_width())
 
             self.play(
                 FadeIn(portrait, UP), FadeIn(dot, scale=0.5),
-                FadeIn(year_tex), FadeIn(what_text, UP), run_time=0.65,
+                FadeIn(year_tex), FadeIn(what_text, UP), run_time=0.7,
             )
-            self.wait(1.1)
+            note.say(comment, hold=3.2)
+            if year == "2026":
+                note.say("常数极大，没有可用的 crossover。也不表示浮点实现或实际算力变快。", hold=3.6)
 
-        self.wait(1.6)
+        self.wait(1.2)

@@ -154,6 +154,7 @@ class ProductAsRotation(InteractiveScene):
         new_panel.move_to(panel, UL)
         self.play(FadeOut(panel, shift=DOWN), FadeIn(new_panel, shift=UP))
         self.wait(1.0)
+        note.say("单位根都在圆上。后面每乘一次 omega，都只是旋转。", hold=3.0)
 
         note.clear()
         identities = VGroup(
@@ -197,6 +198,7 @@ class QuotientGeometry(InteractiveScene):
 
         note = NarrationBoard(self)
         note.say("除以 w，模长除以 w 的模长，辐角减去 w 的辐角。", hold=2.8)
+        note.say("逆变换要把旋转方向反过来，用的就是这一步。", hold=2.8)
 
         w_label = Tex(R"\div w", font_size=LABEL, color=W_COLOR)
         w_label.next_to(z_group[2], RIGHT, buff=0.35)
@@ -278,6 +280,7 @@ class EulerFormula(InteractiveScene):
         self.wait(1.0)
 
         # 欧拉公式只当工具，短暂显示后收起
+        note.say("实部、虚部就是这个点的横纵坐标。写成指数，只是给它一个短名字。", hold=3.4)
         note.clear()
         euler = Tex(R"e^{i\theta} = \cos\theta + i\sin\theta",
                     font_size=KEY_FORMULA, color=ACCENT)
@@ -287,7 +290,7 @@ class EulerFormula(InteractiveScene):
         self.play(FadeOut(euler, UP))
 
         # 推广：乘上模长 r，得到极坐标表示
-        note.say("把单位圆上的箭头拉到长度 r，就得到复数的极坐标表示。", hold=3.2)
+        note.say("把单位圆上的箭头拉到长度 r，就得到复数的极坐标表示。后面写 omega，用的就是这种写法。", hold=3.4)
         self.play(FadeOut(panel, UP), FadeOut(one_label),
                   FadeOut(x_proj), FadeOut(y_proj))
         label.clear_updaters()
@@ -337,7 +340,8 @@ class RootsOfUnity(InteractiveScene):
         self.play(Write(definition))
 
         note = NarrationBoard(self)
-        note.say("从 1 出发，每次转一圈的 n 分之一，依次走过这 n 个根。", hold=3.2)
+        note.say("指数里的负号，只是和常见数值库同一套旋转方向。几何上仍是把一圈均分成 n 份。", hold=3.6)
+        note.say("从 1 出发，每次转一圈的 n 分之一。走满 n 步刚好回到 1，所以 1 有 n 个 n 次方根。", hold=3.6)
         self.play(
             LaggedStart(*map(ShowCreation, spokes), lag_ratio=0.08, run_time=2),
             LaggedStart(*[FadeIn(d, scale=0.5) for d in dots], lag_ratio=0.08, run_time=2),
@@ -372,7 +376,8 @@ class RootsOfUnity(InteractiveScene):
                           font_size=LABEL, color=ACCENT)
         sym_formula.to_corner(UR, buff=0.45)
         self.play(Write(sym_formula))
-        self.wait(2.5)
+        self.wait(1.6)
+        note.say("蝶形上下两路相差半圈，用的就是这个负号。", hold=2.8)
         self.play(FadeOut(sym_formula, UP), FadeOut(opposite),
                   FadeOut(highlight), FadeOut(minus_one))
 
@@ -402,7 +407,8 @@ class RootsOfUnity(InteractiveScene):
                               font_size=LABEL, color=ACCENT)
         halving_formula.to_corner(UR, buff=0.45)
         self.play(Write(halving_formula))
-        self.wait(2.5)
+        self.wait(1.6)
+        note.say("子问题的取样点，正好是一半规模的单位根。", hold=2.8)
         self.play(FadeOut(halving_formula, UP), FadeOut(rings), FadeOut(half_labels))
 
         # ---------------- 性质③ 求和为零
@@ -432,4 +438,5 @@ class RootsOfUnity(InteractiveScene):
         )
         sum_formula.to_corner(UR, buff=0.45)
         self.play(Write(sum_formula))
-        self.wait(3.0)
+        self.wait(1.8)
+        note.say("所以在单位根上求值可以反过来做。逆变换会用到这一点。", hold=3.2)

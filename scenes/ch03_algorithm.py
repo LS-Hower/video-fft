@@ -95,7 +95,18 @@ class SplitEvenOdd(InteractiveScene):
             LaggedStart(*[FadeIn(f, UP) for f in formulas], lag_ratio=0.35),
             run_time=1.4,
         )
-        self.wait(3.6)
+        self.wait(2.2)
+        self.play(FadeOut(formulas, DOWN))
+        note.say("偶次项收成 E，奇次项提出一个 x 变成 O。这才是规模减半的两个子问题。", hold=3.6)
+        note.say("求值点若取成单位根，E 和 O 只要在一半的根上计算。", hold=3.2)
+        note.clear()
+        identity = Tex(
+            R"f(x) = E(x^2) + x\,O(x^2)",
+            font_size=KEY_FORMULA, color=ACCENT,
+        )
+        identity.to_edge(DOWN, buff=0.65)
+        self.play(Write(identity))
+        self.wait(4.0)
 
 
 # ================================================================ 3.2
@@ -123,7 +134,7 @@ class ButterflyCombine(InteractiveScene):
         self.play(LaggedStart(*[FadeIn(m, scale=0.6) for m in nodes], lag_ratio=0.06, run_time=1.2))
         self.wait(0.5)
 
-        note.say("左边是两个半长 DFT 的结果。看同一对数怎么给出两个输出。", hold=3.2)
+        note.say("左边是两个半长 DFT 的第 k 项。同一对输入，要给出两个输出。", hold=3.2)
 
         # 四条连线，按来源分色：蓝=E 的贡献，绿=O 的贡献。
         # 权重只挂在从 O 出发的两条上 —— E 的两条系数都是 1。
@@ -149,7 +160,8 @@ class ButterflyCombine(InteractiveScene):
         self.play(Write(w_up), Write(w_dn))
         self.wait(1.0)
 
-        note.say("上下两个取值点相差半圈。平方后重合，奇数组的乘数正好反号。", hold=3.8)
+        note.say("E 原样送入两路。O 只乘一次旋转因子。上下取值点差半圈，所以一路加、一路减。", hold=4.2)
+        note.say("一次乘法，两个输出。这就是蝶形。", hold=2.6)
         note.clear()
 
         results = VGroup(
@@ -163,7 +175,7 @@ class ButterflyCombine(InteractiveScene):
             wall.animate.set_opacity(0.04),
             run_time=1.4,
         )
-        self.wait(4.0)
+        self.wait(4.8)
 
 
 # ================================================================ 3.3
@@ -212,22 +224,29 @@ class RecursionTree(InteractiveScene):
         self.wait(1.0)
 
         note.say("每层的总规模都是 8。往回合并时，每层做的蝶形一样多。", hold=3.3)
+        note.say("两个半规模子问题，合并是线性。主定理给出 n log n。", hold=3.2)
         note.clear()
 
+        rec = Tex(
+            R"T(n) = 2T(n/2) + \Theta(n)",
+            font_size=LABEL, color=WHITE,
+        )
+        rec.move_to(DOWN * 2.25)
         line1 = VGroup(
             Text("层数", font=CH_FONT, font_size=BODY, color=MUTED),
             Tex(R"\log_2 n", font_size=BODY, color=ACCENT),
             Text("，每层", font=CH_FONT, font_size=BODY, color=MUTED),
             Tex(R"\Theta(n)", font_size=BODY, color=ACCENT),
         ).arrange(RIGHT, buff=0.16)
-        line1.move_to(DOWN * 2.35)
+        line1.move_to(DOWN * 2.85)
 
         line2 = VGroup(
             Text("总代价", font=CH_FONT, font_size=LABEL, color=MUTED),
             Tex(R"\Theta(n\log n)", font_size=KEY_FORMULA, color=FAST_COLOR),
         ).arrange(RIGHT, buff=0.32)
-        line2.move_to(DOWN * 3.15)
+        line2.move_to(DOWN * 3.45)
 
-        self.play(FadeIn(line1, UP), run_time=1.0)
-        self.play(FadeIn(line2, UP), run_time=1.0)
-        self.wait(3.0)
+        self.play(Write(rec), run_time=1.0)
+        self.play(FadeIn(line1, UP), run_time=0.8)
+        self.play(FadeIn(line2, UP), run_time=0.8)
+        self.wait(3.2)
