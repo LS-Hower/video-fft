@@ -13,7 +13,7 @@ class Finale(InteractiveScene):
     """代码墙退到背景，标题落在 FFT。"""
 
     def construct(self):
-        wall = get_code_wallpaper(opacity=0.13)
+        wall = get_code_wallpaper(opacity=0.16)
         self.add(wall)
         self.play(wall.animate.shift(UP * 0.55), run_time=2.2, rate_func=linear)
 
@@ -31,10 +31,5 @@ class Finale(InteractiveScene):
             stroke_opacity=0.35,
         ).move_to(ending)
 
-        self.play(
-            wall.animate.set_opacity(0.10),
-            FadeIn(backing),
-            FadeIn(ending, UP),
-            run_time=1.2,
-        )
+        self.play(FadeIn(backing), FadeIn(ending, UP), run_time=1.2)
         self.wait(3.0)

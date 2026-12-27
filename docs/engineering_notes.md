@@ -54,8 +54,8 @@ ffmpeg -v error -f concat -safe 0 -i videos/concat.txt -c copy -y videos/fft_ful
    （实测 `Text('a\nb\nc\nd')` 宽度只有 0.057，高度却是 4 行）。因此 manimgl 的
    `Code` 组件（基于 `MarkupText`）也不能用。多行文本必须逐行建 `Text` 再
    `arrange(DOWN, aligned_edge=LEFT, buff=...)`。Pango 还会丢掉行首 U+0020，
-   缩进不能靠空格或 NBSP（Pango 宽度为零，再 `aligned_edge=LEFT` 会对齐到第一个字）。
-   用透明矩形按等宽字宽撑开，见 `get_code_lines()`。
+   缩进不能靠任何空格字符（U+0020 / NBSP / 全角空格在 Consolas 的 SVG 宽度都是 0）。
+   要把每一行左边缘平移 `n * DigitWidth`，见 `get_code_lines()`。
 2. **`Tex` 不解析中文**：含中文的标签一律用 `Text`。时间线最后一个节点写「今天」时，
    用 `Tex` 渲染出了错误的年份数字。
 3. **`Text` 不解析 LaTeX**：讲解文案里不要写 `e^{iθ}`、`ω^{k}` 之类 TeX 语法，

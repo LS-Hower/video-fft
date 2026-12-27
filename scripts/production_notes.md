@@ -43,7 +43,7 @@ python scripts/preview.py --last-frame
 ```
 
 `assets/fft_example.cpp` 不改。开场收束、蝶形、片尾用 `get_code_wallpaper()` 作淡背景。
-缩进用透明矩形按等宽字宽撑开，不用空格/NBSP（Pango 给它们零宽度）。
+缩进把每一行左边缘平移 `n * 数字0的宽度`。空格/NBSP 在 Consolas 里宽度为 0，不能用。
 
 单场与整章（低清预览）：
 

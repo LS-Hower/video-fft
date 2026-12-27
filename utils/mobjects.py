@@ -272,48 +272,50 @@ def get_code_lines(
     n_lines=None,
     path: Path | None = None,
 ):
-    """逐行 ``Text`` + 透明占位矩形当缩进。
+    """逐行 ``Text``，缩进靠平移，不靠空格。
 
-    不要用 manimgl 的 Code / MarkupText（换行会竖排）。也不要把缩进写成空格或
-    NBSP：Pango 不给它们宽度，随后 ``arrange(..., aligned_edge=LEFT)`` 会把每行
-    第一个可见字对齐，缩进看起来就像丢了。等宽空位用看不见的矩形撑出来。
+    Consolas 里 U+0020 / NBSP / 各种 Unicode 空格的 SVG 宽度都是 0。
+    ``arrange(..., aligned_edge=LEFT)`` 会把每行第一个有墨水的字对齐，
+    所以缩进必须写成「把这一行的左边缘移到 n * 字宽」。
+    全局 ``text.alignment`` 是 CENTER，代码行必须显式 LEFT。
     """
     src = (path or CODE_PATH).read_text(encoding="utf-8").splitlines()
     chunk = src[start:] if n_lines is None else src[start:start + n_lines]
-    # 全局 text.alignment 是 CENTER；代码必须 LEFT，否则每行在自己的画布里居中。
-    em = Text("0", font=EN_FONT, font_size=font_size, alignment="LEFT").get_width()
+    probe = Text("0", font=EN_FONT, font_size=font_size, alignment="LEFT")
+    em = probe.get_width()
+    line_h = probe.get_height() * 1.55
     rows = VGroup()
-    for raw in chunk:
+    for i, raw in enumerate(chunk):
         expanded = raw.expandtabs(4).rstrip()
-        indent = len(expanded) - len(expanded.lstrip(" ")) if expanded.strip() else 0
-        body_src = expanded.lstrip(" ") if expanded.strip() else "x"
-        body = Text(body_src, font=EN_FONT, font_size=font_size, color=color, alignment="LEFT")
-        if not expanded.strip():
-            body.set_opacity(0)
-        if indent:
-            pad = Rectangle(
-                width=indent * em,
-                height=max(body.get_height(), 1e-3),
-                stroke_width=0,
-                fill_opacity=0,
+        if expanded.strip():
+            indent = len(expanded) - len(expanded.lstrip(" "))
+            body = Text(
+                expanded.lstrip(" "),
+                font=EN_FONT, font_size=font_size, color=color, alignment="LEFT",
             )
-            row = VGroup(pad, body).arrange(RIGHT, buff=0)
         else:
-            row = body
-        rows.add(row)
-    rows.arrange(DOWN, aligned_edge=LEFT, buff=0.045)
+            indent = 0
+            body = Text("0", font=EN_FONT, font_size=font_size, color=color, alignment="LEFT")
+            body.set_opacity(0)
+        # 左边缘钉在 indent * em，不要再用 arrange 去对齐
+        body.align_to(ORIGIN, LEFT)
+        body.shift(RIGHT * indent * em + DOWN * i * line_h)
+        rows.add(body)
     return rows
 
 
 def get_code_wallpaper(
-    font_size=9,
+    font_size=16,
     color=CODE_WALL_COLOR,
-    opacity=0.12,
+    opacity=0.16,
     start=0,
     n_lines=None,
 ):
-    """低透明度代码墙，只烘托技术感，不进入讲解。"""
+    """低透明度代码墙。字号略大，缩进才看得出；整块靠左，不要缩成中间一条细柱。"""
     wall = get_code_lines(font_size=font_size, color=color, start=start, n_lines=n_lines)
-    wall.set_opacity(opacity)
-    wall.move_to(UP * (FRAME_Y_RADIUS - 0.2 - wall.get_height() / 2))
+    for line in wall:
+        if line.get_fill_opacity() > 0:
+            line.set_opacity(opacity)
+    wall.to_edge(LEFT, buff=0.35)
+    wall.to_edge(UP, buff=0.2)
     return wall
