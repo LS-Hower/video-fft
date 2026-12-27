@@ -19,3 +19,5 @@
 
 - `3b1b/manim`、`3b1b/videos`：CC BY-NC-SA 4.0，只借鉴思路，代码为本仓库重写。
 - `assets/fft_example.cpp`：本仓库自备示例，无第三方来源。
+- `assets/raster_images/fft_example_highlight.png`：由 `scripts/render_code_wallpaper.py`
+  从上述 C++ 生成（Pygments Monokai + Consolas），不是第三方截图。

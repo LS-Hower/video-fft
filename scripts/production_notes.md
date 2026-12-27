@@ -42,8 +42,9 @@ python scripts/preview.py --scene Finale
 python scripts/preview.py --last-frame
 ```
 
-`assets/fft_example.cpp` 不改。每一场用 `install_code_wallpaper()` 铺一段互不相同的淡背景，出场就是淡色，不要 FadeIn、也不要从不透明插值到淡。
-缩进把每一行左边缘平移 `n * 数字0的宽度`。空格/NBSP 在 Consolas 里宽度为 0，不能用。
+`assets/fft_example.cpp` 不改。Pygments 把它渲成 `assets/raster_images/fft_example_highlight.png`（透明底、Consolas、Monokai），
+每一场用 `install_code_wallpaper()` 铺同一张长图，只改纵坐标，不裁剪、不 FadeIn。源码更新后跑
+`py scripts/render_code_wallpaper.py --force`，渲染时若图片过期也会自动重渲。
 
 单场与整章（低清预览）：
 

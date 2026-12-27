@@ -55,15 +55,15 @@ ffmpeg -v error -f concat -safe 0 -i videos/concat.txt -c copy -y videos/fft_ful
    `Code` 组件（基于 `MarkupText`）也不能用。多行文本必须逐行建 `Text` 再
    `arrange(DOWN, aligned_edge=LEFT, buff=...)`。Pango 还会丢掉行首 U+0020，
    缩进不能靠任何空格字符（U+0020 / NBSP / 全角空格在 Consolas 的 SVG 宽度都是 0）。
-   要把每一行左边缘平移 `n * DigitWidth`，见 `get_code_lines()`。
+   代码墙改走 Pygments 长图，不再用 `Text` 排源码。
 2. **`Tex` 不解析中文**：含中文的标签一律用 `Text`。时间线最后一个节点写「今天」时，
    用 `Tex` 渲染出了错误的年份数字。
 3. **`Text` 不解析 LaTeX**：讲解文案里不要写 `e^{iθ}`、`ω^{k}` 之类 TeX 语法，
    会原样显示成一串字符。公式交给 `Tex`，中文讲解用自然语言描述。
-4. **代码墙不能事后 `set_opacity`**：`Text` 默认填色不透明，父节点
-   `get_fill_opacity()` 经常是 0，循环里 `if opacity > 0` 会整行跳过；
-   `FadeIn` / `animate.set_opacity` 还会从不透明白插值过来。建行时就把
-   fill 写成目标透明度，并 `set_stroke(width=0)`。空行占位符保持 0。
+4. **代码墙是一张长图**：Pygments + Pillow 渲到
+   `assets/raster_images/fft_example_highlight.png`，场景里只 `shift` 纵坐标。
+   `ImageMobject` 默认 `height=4` 会把整张图缩进画面，必须按「一屏约 24 行」
+   把整图高度放大后再平移。出场立刻 `set_opacity`，不要 FadeIn。
 
 ## 颜色、缩放与定位
 

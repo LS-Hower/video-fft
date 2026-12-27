@@ -6,15 +6,11 @@ ComplexPlane 换算，业务代码里不出现手算坐标。
 借鉴过 3b1b 代码（CC BY-NC-SA 4.0）的地方已在 docstring 注明出处，实现为本仓库重写。
 """
 
-from pathlib import Path
-
 from manimlib import *
 import numpy as np
 
 from utils.theme import *
 from utils.fft import roots_of_unity
-
-CODE_PATH = Path(__file__).resolve().parent.parent / "assets" / "fft_example.cpp"
 
 
 # ------------------------------------------------------------------ 复平面
@@ -265,104 +261,46 @@ def get_readout(
 
 # ------------------------------------------------------------------ 代码（展示 / 背景墙）
 
-def get_code_lines(
-    font_size=10,
-    color=GREY_B,
-    start=0,
-    n_lines=None,
-    path: Path | None = None,
-    opacity: float = 1.0,
-):
-    """逐行 ``Text``，缩进靠平移，不靠空格。
-
-    Consolas 里 U+0020 / NBSP / 各种 Unicode 空格的 SVG 宽度都是 0。
-    ``arrange(..., aligned_edge=LEFT)`` 会把每行第一个有墨水的字对齐，
-    所以缩进必须写成「把这一行的左边缘移到 n * 字宽」。
-    全局 ``text.alignment`` 是 CENTER，代码行必须显式 LEFT。
-
-    透明度必须在建行时写进 fill，并关掉 stroke。``Text`` 默认填色不透明、
-    父节点 ``get_fill_opacity()`` 还经常是 0，事后再 ``set_opacity`` 会漏掉，
-    墙就会先以不透明白字出现好几秒。
-    """
-    src = (path or CODE_PATH).read_text(encoding="utf-8").splitlines()
-    chunk = src[start:] if n_lines is None else src[start:start + n_lines]
-    probe = Text("0", font=EN_FONT, font_size=font_size, alignment="LEFT")
-    em = probe.get_width()
-    line_h = probe.get_height() * 1.55
-    rows = VGroup()
-    for i, raw in enumerate(chunk):
-        expanded = raw.expandtabs(4).rstrip()
-        if expanded.strip():
-            indent = len(expanded) - len(expanded.lstrip(" "))
-            body = Text(
-                expanded.lstrip(" "),
-                font=EN_FONT, font_size=font_size, color=color, alignment="LEFT",
-            )
-            _paint_code_line(body, color, opacity)
-        else:
-            indent = 0
-            body = Text("0", font=EN_FONT, font_size=font_size, color=color, alignment="LEFT")
-            _paint_code_line(body, color, 0)
-        # 左边缘钉在 indent * em，不要再用 arrange 去对齐
-        body.align_to(ORIGIN, LEFT)
-        body.shift(RIGHT * indent * em + DOWN * i * line_h)
-        rows.add(body)
-    return rows
-
-
-def _paint_code_line(line, color, opacity):
-    """填色透明度一次写死，描边关掉，子字形同样处理。"""
-    line.set_stroke(width=0, opacity=0)
-    line.set_fill(color, opacity=opacity)
-    for glyph in line.family_members_with_points():
-        glyph.set_stroke(width=0, opacity=0)
-        glyph.set_fill(color, opacity=opacity)
-
-
-def get_code_wallpaper(
-    font_size=16,
-    color=CODE_WALL_COLOR,
-    opacity=0.10,
-    start=0,
-    n_lines=None,
-):
-    """低透明度代码墙。字号略大，缩进才看得出；整块靠左，不要缩成中间一条细柱。"""
-    wall = get_code_lines(
-        font_size=font_size, color=color, start=start, n_lines=n_lines, opacity=opacity,
-    )
-    wall.to_edge(LEFT, buff=0.35)
-    wall.to_edge(UP, buff=0.2)
-    return wall
-
-
-# 成片 14 场各切一段，互不重复起点。行号对应 assets/fft_example.cpp（0-based）。
-CODE_WALL_WINDOWS = {
-    "FTApplications": (0, 20),
-    "ProductAsRotation": (21, 20),
-    "QuotientGeometry": (141, 18),
-    "EulerFormula": (48, 16),
-    "RootsOfUnity": (36, 16),
-    "PolynomialRepresentations": (155, 20),
-    "PolynomialMultiplication": (182, 22),
-    "DFTAndFFT": (131, 14),
-    "SplitEvenOdd": (55, 16),
-    "ButterflyCombine": (64, 24),
-    "RecursionTree": (41, 16),
-    "TechRecap": (90, 22),
-    "HumanStory": (112, 18),
-    "Finale": (210, 14),
+# 成片 14 场各看长图的不同纵坐标。数字是 0-based 起始行，不裁剪图片。
+CODE_WALL_START = {
+    "FTApplications": 0,
+    "ProductAsRotation": 21,
+    "QuotientGeometry": 141,
+    "EulerFormula": 48,
+    "RootsOfUnity": 36,
+    "PolynomialRepresentations": 155,
+    "PolynomialMultiplication": 182,
+    "DFTAndFFT": 131,
+    "SplitEvenOdd": 55,
+    "ButterflyCombine": 64,
+    "RecursionTree": 41,
+    "TechRecap": 90,
+    "HumanStory": 112,
+    "Finale": 210,
 }
 
+# 一屏大约露出这么多行；长图整体按这个比例放大，再向上平移。
+CODE_WALL_VISIBLE_LINES = 24
+CODE_WALL_OPACITY = 0.20
 
-def install_code_wallpaper(scene, opacity=0.10, font_size=16):
-    """把本场对应的代码切片铺在最后面，出场就是淡色，不要再 FadeIn / 从 0 插值透明度。"""
+
+def install_code_wallpaper(scene, opacity=CODE_WALL_OPACITY, start=None):
+    """高亮长图作淡背景。出场就是目标透明度；只改纵坐标，不裁剪。"""
+    from utils.code_wallpaper import PNG_PATH, render_code_wallpaper
+
     name = type(scene).__name__
-    if name not in CODE_WALL_WINDOWS:
-        raise KeyError(f"未给场景 {name} 分配代码墙切片")
-    start, n_lines = CODE_WALL_WINDOWS[name]
-    wall = get_code_wallpaper(
-        font_size=font_size, opacity=opacity, start=start, n_lines=n_lines,
-    )
+    if start is None:
+        if name not in CODE_WALL_START:
+            raise KeyError(f"未给场景 {name} 分配代码墙起点")
+        start = CODE_WALL_START[name]
+    meta = render_code_wallpaper()
+    full_height = FRAME_HEIGHT * meta["height"] / (CODE_WALL_VISIBLE_LINES * meta["line_height"])
+    wall = ImageMobject(PNG_PATH.name, height=full_height)
+    wall.set_opacity(opacity)
+    line_h = wall.get_height() * meta["line_height"] / meta["height"]
+    wall.to_edge(LEFT, buff=0.22)
+    wall.to_edge(UP, buff=0)
+    wall.shift(UP * start * line_h)
     scene.add(wall)
     scene.bring_to_back(wall)
     return wall

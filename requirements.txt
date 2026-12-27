@@ -10,3 +10,7 @@ av>=19.0
 
 # utils/fft.py 与场景里直接用到。
 numpy>=2.0
+
+# 代码墙高亮长图（manim 也会装，这里写明是我们自己在用）。
+Pygments>=2.18
+Pillow>=10.0

@@ -13,7 +13,7 @@ class Finale(InteractiveScene):
     """代码墙退到背景，标题落在 FFT。"""
 
     def construct(self):
-        wall = install_code_wallpaper(self, opacity=0.12)
+        wall = install_code_wallpaper(self)
         self.play(wall.animate.shift(UP * 0.55), run_time=2.2, rate_func=linear)
 
         title = Text("快速傅里叶变换", font=CH_FONT, font_size=HEADING, color=ACCENT)
