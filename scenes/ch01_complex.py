@@ -40,6 +40,7 @@ class ProductAsRotation(InteractiveScene):
     UNIT = 0.55
 
     def construct(self):
+        install_code_wallpaper(self)
         z, w = self.Z, self.W
         plane = get_plane(self.X_RANGE, self.Y_RANGE, unit=self.UNIT)
         self.add(plane, get_unit_circle(plane))
@@ -177,6 +178,7 @@ class QuotientGeometry(InteractiveScene):
     UNIT = 0.55
 
     def construct(self):
+        install_code_wallpaper(self)
         z, w = self.Z, self.W
         plane = get_plane(self.X_RANGE, self.Y_RANGE, unit=self.UNIT)
         self.add(plane, get_unit_circle(plane))
@@ -235,6 +237,7 @@ class EulerFormula(InteractiveScene):
     THETA = TAU / 8
 
     def construct(self):
+        install_code_wallpaper(self)
         plane = get_plane(self.X_RANGE, self.Y_RANGE, unit=self.UNIT)
         circle = get_unit_circle(plane, color=ROOT_COLOR, stroke_width=3)
         self.add(plane, circle)
@@ -322,6 +325,7 @@ class RootsOfUnity(InteractiveScene):
     UNIT = 1.05   # 求和链最低到 y≈-2.4（数学单位），缩小平面才不压到底部文字/公式
 
     def construct(self):
+        install_code_wallpaper(self)
         n = self.N
         plane = get_plane(self.X_RANGE, self.Y_RANGE, unit=self.UNIT)
         circle = get_unit_circle(plane, color=ROOT_COLOR, stroke_width=3)

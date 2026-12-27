@@ -271,6 +271,7 @@ def get_code_lines(
     start=0,
     n_lines=None,
     path: Path | None = None,
+    opacity: float = 1.0,
 ):
     """逐行 ``Text``，缩进靠平移，不靠空格。
 
@@ -278,6 +279,10 @@ def get_code_lines(
     ``arrange(..., aligned_edge=LEFT)`` 会把每行第一个有墨水的字对齐，
     所以缩进必须写成「把这一行的左边缘移到 n * 字宽」。
     全局 ``text.alignment`` 是 CENTER，代码行必须显式 LEFT。
+
+    透明度必须在建行时写进 fill，并关掉 stroke。``Text`` 默认填色不透明、
+    父节点 ``get_fill_opacity()`` 还经常是 0，事后再 ``set_opacity`` 会漏掉，
+    墙就会先以不透明白字出现好几秒。
     """
     src = (path or CODE_PATH).read_text(encoding="utf-8").splitlines()
     chunk = src[start:] if n_lines is None else src[start:start + n_lines]
@@ -293,10 +298,11 @@ def get_code_lines(
                 expanded.lstrip(" "),
                 font=EN_FONT, font_size=font_size, color=color, alignment="LEFT",
             )
+            _paint_code_line(body, color, opacity)
         else:
             indent = 0
             body = Text("0", font=EN_FONT, font_size=font_size, color=color, alignment="LEFT")
-            body.set_opacity(0)
+            _paint_code_line(body, color, 0)
         # 左边缘钉在 indent * em，不要再用 arrange 去对齐
         body.align_to(ORIGIN, LEFT)
         body.shift(RIGHT * indent * em + DOWN * i * line_h)
@@ -304,18 +310,59 @@ def get_code_lines(
     return rows
 
 
+def _paint_code_line(line, color, opacity):
+    """填色透明度一次写死，描边关掉，子字形同样处理。"""
+    line.set_stroke(width=0, opacity=0)
+    line.set_fill(color, opacity=opacity)
+    for glyph in line.family_members_with_points():
+        glyph.set_stroke(width=0, opacity=0)
+        glyph.set_fill(color, opacity=opacity)
+
+
 def get_code_wallpaper(
     font_size=16,
     color=CODE_WALL_COLOR,
-    opacity=0.16,
+    opacity=0.10,
     start=0,
     n_lines=None,
 ):
     """低透明度代码墙。字号略大，缩进才看得出；整块靠左，不要缩成中间一条细柱。"""
-    wall = get_code_lines(font_size=font_size, color=color, start=start, n_lines=n_lines)
-    for line in wall:
-        if line.get_fill_opacity() > 0:
-            line.set_opacity(opacity)
+    wall = get_code_lines(
+        font_size=font_size, color=color, start=start, n_lines=n_lines, opacity=opacity,
+    )
     wall.to_edge(LEFT, buff=0.35)
     wall.to_edge(UP, buff=0.2)
+    return wall
+
+
+# 成片 14 场各切一段，互不重复起点。行号对应 assets/fft_example.cpp（0-based）。
+CODE_WALL_WINDOWS = {
+    "FTApplications": (0, 20),
+    "ProductAsRotation": (21, 20),
+    "QuotientGeometry": (141, 18),
+    "EulerFormula": (48, 16),
+    "RootsOfUnity": (36, 16),
+    "PolynomialRepresentations": (155, 20),
+    "PolynomialMultiplication": (182, 22),
+    "DFTAndFFT": (131, 14),
+    "SplitEvenOdd": (55, 16),
+    "ButterflyCombine": (64, 24),
+    "RecursionTree": (41, 16),
+    "TechRecap": (90, 22),
+    "HumanStory": (112, 18),
+    "Finale": (210, 14),
+}
+
+
+def install_code_wallpaper(scene, opacity=0.10, font_size=16):
+    """把本场对应的代码切片铺在最后面，出场就是淡色，不要再 FadeIn / 从 0 插值透明度。"""
+    name = type(scene).__name__
+    if name not in CODE_WALL_WINDOWS:
+        raise KeyError(f"未给场景 {name} 分配代码墙切片")
+    start, n_lines = CODE_WALL_WINDOWS[name]
+    wall = get_code_wallpaper(
+        font_size=font_size, opacity=opacity, start=start, n_lines=n_lines,
+    )
+    scene.add(wall)
+    scene.bring_to_back(wall)
     return wall

@@ -60,6 +60,10 @@ ffmpeg -v error -f concat -safe 0 -i videos/concat.txt -c copy -y videos/fft_ful
    用 `Tex` 渲染出了错误的年份数字。
 3. **`Text` 不解析 LaTeX**：讲解文案里不要写 `e^{iθ}`、`ω^{k}` 之类 TeX 语法，
    会原样显示成一串字符。公式交给 `Tex`，中文讲解用自然语言描述。
+4. **代码墙不能事后 `set_opacity`**：`Text` 默认填色不透明，父节点
+   `get_fill_opacity()` 经常是 0，循环里 `if opacity > 0` 会整行跳过；
+   `FadeIn` / `animate.set_opacity` 还会从不透明白插值过来。建行时就把
+   fill 写成目标透明度，并 `set_stroke(width=0)`。空行占位符保持 0。
 
 ## 颜色、缩放与定位
 

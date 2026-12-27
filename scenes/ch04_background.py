@@ -22,6 +22,7 @@ class TechRecap(InteractiveScene):
 
     def construct(self):
         note = NarrationBoard(self)
+        install_code_wallpaper(self)
 
         derivations = VGroup(
             term_row("逆 DFT", R"x_m = \frac{1}{n}\sum_{k=0}^{n-1} X_k\,\omega_n^{-km}", ACCENT),
@@ -71,6 +72,7 @@ class HumanStory(InteractiveScene):
 
     def construct(self):
         note = NarrationBoard(self)
+        install_code_wallpaper(self)
         line = Line(LEFT * 5.6, RIGHT * 5.6, stroke_color=MUTED, stroke_width=2)
         line.move_to(UP * 0.45)
         self.play(ShowCreation(line), run_time=1.0)

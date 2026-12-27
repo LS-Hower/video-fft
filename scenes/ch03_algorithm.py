@@ -36,6 +36,7 @@ class SplitEvenOdd(InteractiveScene):
     """3.1 按位置分组：偶数下标一组，奇数下标一组。"""
 
     def construct(self):
+        install_code_wallpaper(self)
         cards = VGroup(*[coeff_card(i, WHITE) for i in range(N)])
         cards.arrange(RIGHT, buff=0.28)
         # 卡片保持居中就够：4 个卡片总宽 4.12，左侧放下 E(x)/O(x) 标签绰绰有余
@@ -116,9 +117,7 @@ class ButterflyCombine(InteractiveScene):
 
     def construct(self):
         note = NarrationBoard(self)
-        wall = get_code_wallpaper(opacity=0.07)
-        self.add(wall)
-        self.bring_to_back(wall)
+        wall = install_code_wallpaper(self)
 
         e_dot = Dot(LEFT * 3.4 + UP * 1.5, radius=0.10, fill_color=EVEN_COLOR, stroke_width=0)
         o_dot = Dot(LEFT * 3.4 + DOWN * 1.5, radius=0.10, fill_color=ODD_COLOR, stroke_width=0)
@@ -190,6 +189,7 @@ class RecursionTree(InteractiveScene):
 
     def construct(self):
         note = NarrationBoard(self)
+        install_code_wallpaper(self)
 
         rows = VGroup()
         for (count, size), y in zip(self.LEVELS, self.YS):

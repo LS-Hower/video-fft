@@ -20,6 +20,7 @@ class PolynomialRepresentations(InteractiveScene):
     XS = [0, 1, 2, 3]
 
     def construct(self):
+        install_code_wallpaper(self)
         coeffs = np.array(self.COEFFS, dtype=float)
 
         # ---------------- 系数表示
@@ -132,6 +133,7 @@ class PolynomialMultiplication(InteractiveScene):
     G = [1, 4, 2]
 
     def construct(self):
+        install_code_wallpaper(self)
         f = np.array(self.F)
         g = np.array(self.G)
         prod = np.convolve(f, g)          # [3, 14, 19, 25, 14, 2]
@@ -250,6 +252,7 @@ class DFTAndFFT(InteractiveScene):
     """2.3 先把 DFT 和 FFT 分清楚，再给出三步流程。"""
 
     def construct(self):
+        install_code_wallpaper(self)
         note = NarrationBoard(self)
 
         # ---------------- 从点值到 DFT：横坐标已知，可以省掉

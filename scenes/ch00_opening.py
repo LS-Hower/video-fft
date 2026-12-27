@@ -52,6 +52,8 @@ class FTApplications(InteractiveScene):
     """0.1 应用墙。快速掠过，不停留。"""
 
     def construct(self):
+        install_code_wallpaper(self)
+
         # ---------------- 标题
         title = Text("傅里叶变换", font=CH_FONT, font_size=HEADING * 1.5, color=WHITE)
         subtitle = Text("Fourier Transform", font=EN_FONT, font_size=LABEL, color=MUTED)
@@ -104,15 +106,11 @@ class FTApplications(InteractiveScene):
             run_time=0.7,
         )
 
-        # ---------------- 收束：墙退成背景，衬上代码墙，浮出主题
-        wall = get_code_wallpaper(opacity=0)
-        self.add(wall)
-        self.bring_to_back(wall)
+        # ---------------- 收束：应用墙退淡，代码背景本来就在
         note.say("傅里叶变换怎么才能算得快一点？", hold=1.8)
         self.play(
             cards.animate.set_opacity(0.13).scale(0.95),
             title_group.animate.set_opacity(0.13),
-            wall.animate.set_opacity(0.11),
             run_time=0.8,
         )
 
