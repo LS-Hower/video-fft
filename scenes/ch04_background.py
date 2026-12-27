@@ -87,15 +87,25 @@ class HumanStory(InteractiveScene):
         for (year, who, what), x, color, comment in zip(EVENTS, xs, colors, comments):
             dot = Dot(RIGHT * x + UP * 0.45, radius=0.08, fill_color=color, stroke_width=0)
             box_w, box_h = (1.20, 1.50)
+            slot_y = 1.98
+            if who == "Cooley–Tukey":
+                box_h = 1.28
+                slot_y = 2.16
             if who == "FFTW":
                 box_w, box_h = (1.70, 1.05)
             portrait = get_story_portrait(
                 who, width=box_w, height=box_h, color=color,
-            ).move_to(RIGHT * x + UP * 1.95)
-            who_text = Text(who, font=CH_FONT, font_size=SMALL_LABEL, color=color)
+            ).move_to(RIGHT * x + UP * slot_y)
+            if who == "Cooley–Tukey":
+                who_text = VGroup(
+                    Text("Cooley–Tukey", font=EN_FONT, font_size=SMALL_LABEL, color=color),
+                    Text("两人；图为 Tukey", font=CH_FONT, font_size=TINY, color=GREY_B),
+                ).arrange(DOWN, buff=0.05)
+            else:
+                who_text = Text(who, font=CH_FONT, font_size=SMALL_LABEL, color=color)
             if who_text.get_width() > 2.6:
                 who_text.scale(2.6 / who_text.get_width())
-            who_text.next_to(portrait, DOWN, buff=0.16)
+            who_text.next_to(portrait, DOWN, buff=0.10)
 
             year_tex = Text(year, font=CH_FONT, font_size=LABEL, color=color).next_to(dot, DOWN, buff=0.28)
             what_text = Text(what, font=CH_FONT, font_size=SMALL_LABEL, color=GREY_B)
