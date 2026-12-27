@@ -32,9 +32,9 @@ class TechRecap(InteractiveScene):
         derivations.move_to(UP * 0.55)
 
         notes = [
-            "正变换把系数变成点值。逆变换把旋转方向反过来，再除以 n。",
+            "正变换把系数变成点值。逆变换把旋转方向反过来，再除以 n，就能拿回系数。",
             "两个半规模子问题，每层合并是线性，所以总代价是 n log n。",
-            "每一层做 n 分之二次旋转乘法，一共 log n 层。",
+            "每一层大约做 n 的一半次旋转乘法，一共 log n 层。",
         ]
         for row, line in zip(derivations, notes):
             note.say(line, hold=3.2)
@@ -53,9 +53,9 @@ class TechRecap(InteractiveScene):
         topics.move_to(UP * 0.35)
 
         self.play(LaggedStart(*[FadeIn(t, RIGHT) for t in topics], lag_ratio=0.35, run_time=1.6))
-        note.say("离散是连续傅里叶变换在等间隔频率上取样。", hold=3.0)
-        note.say("NTT 把单位根换成模意义下的原根，全程整数，没有浮点误差。", hold=3.4)
-        note.say("大整数乘法数的是位运算。FFT 里的一次乘法可能要处理很多位。", hold=3.6)
+        note.say("DFT 可以看成连续傅里叶变换在等间隔频率上取样。", hold=3.2)
+        note.say("快速数论变换把单位根换成模意义下的原根，全程整数，没有浮点误差。", hold=3.6)
+        note.say("大整数乘法数的是位运算。FFT 里的一次复数乘法，可能对应很多位。", hold=3.6)
         self.wait(1.2)
 
 
@@ -81,9 +81,9 @@ class HumanStory(InteractiveScene):
         colors = [MUTED, ACCENT, FAST_COLOR, ROOT_COLOR]
         comments = [
             "分治的想法比电子计算机早一个半世纪，只是当时没有发表。",
-            "1965 年写出来，才成为标准算法。",
-            "作业名叫东半球最强傅里叶分析师，对应 Fastest Fourier Transform in the West。",
-            "精确运算模型允许任意大中间系数。上界来自预印本，尚待评议。",
+            "1965 年写出来并发表，才成为后来的标准算法。",
+            "作业名叫东半球最强傅里叶分析师，和 Fastest Fourier Transform in the West 对仗。",
+            "精确运算模型允许中间系数任意大。上界来自预印本，尚待评议。",
         ]
 
         for (year, who, what), x, color, comment in zip(EVENTS, xs, colors, comments):
@@ -105,6 +105,6 @@ class HumanStory(InteractiveScene):
             )
             note.say(comment, hold=3.2)
             if year == "2026":
-                note.say("常数极大，没有可用的 crossover。也不表示浮点实现或实际算力变快。", hold=3.6)
+                note.say("常数极大，目前给不出实用的分界点。也不表示浮点实现或实际算力变快。", hold=3.6)
 
         self.wait(1.2)

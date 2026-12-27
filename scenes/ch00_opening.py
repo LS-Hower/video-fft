@@ -86,7 +86,7 @@ class FTApplications(InteractiveScene):
             ], lag_ratio=0.07, run_time=1.5),
         )
         # 先让观众看清多彩的墙，再开始扫描；否则原始配色一闪就被黄色盖掉
-        note.say("这些领域都要把信号拆成不同频率。真正反复要算的，是离散傅里叶变换。", hold=3.2)
+        note.say("这些领域都用到傅里叶变换：把信号拆成不同频率。真正反复要算的，是它的离散版本。", hold=3.6)
         self.wait(0.4)
 
         # ---------------- 亮度扫描：像点名一样挨个亮一下再复原
@@ -107,7 +107,7 @@ class FTApplications(InteractiveScene):
         )
 
         # ---------------- 收束：应用墙退淡，代码背景本来就在
-        note.say("傅里叶变换怎么才能算得快一点？", hold=1.8)
+        note.say("每一次变换都要算得快。有没有比按定义硬算更快的办法？", hold=2.8)
         self.play(
             cards.animate.set_opacity(0.13).scale(0.95),
             title_group.animate.set_opacity(0.13),
@@ -132,5 +132,5 @@ class FTApplications(InteractiveScene):
         ).move_to(fft_group)
 
         self.play(FadeIn(backing), Write(fft_cn), FadeIn(fft_en, UP), run_time=1.0)
-        note.say("它是算离散傅里叶变换的分治算法，把平方代价降到 n log n。", hold=3.4)
+        note.say("有。快速傅里叶变换是算离散傅里叶变换的分治算法，把平方代价降到 n log n。", hold=3.6)
         self.wait(0.8)

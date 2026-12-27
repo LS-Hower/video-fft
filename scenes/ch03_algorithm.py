@@ -50,7 +50,7 @@ class SplitEvenOdd(InteractiveScene):
             *[cards[i][0].animate.set_stroke(color=ODD_COLOR, width=3) for i in ODD_IDX],
             run_time=1.2,
         )
-        note.say("从 0 开始编号。偶数下标一组，奇数下标一组。", hold=2.6)
+        note.say("这 n 个系数从 0 开始编号。偶数下标一组，奇数下标一组。", hold=3.0)
 
         # 目标位置：先用副本排好，再把真卡片平移过去
         tmpl_even = VGroup(*[cards[i].copy() for i in EVEN_IDX])
@@ -78,7 +78,7 @@ class SplitEvenOdd(InteractiveScene):
         ).arrange(DOWN, buff=0.14).next_to(odd_group, LEFT, buff=0.55)
 
         self.play(FadeIn(e_tag, RIGHT), FadeIn(o_tag, RIGHT), run_time=1.0)
-        note.say("把每组系数从常数项排起，各得到一个半长的多项式。", hold=3.0)
+        note.say("把每组系数从常数项排起，各得到一个长度减半的多项式。", hold=3.0)
 
         note.clear()
         e_formula = Tex(
@@ -98,8 +98,8 @@ class SplitEvenOdd(InteractiveScene):
         )
         self.wait(2.2)
         self.play(FadeOut(formulas, DOWN))
-        note.say("偶次项收成 E，奇次项提出一个 x 变成 O。这才是规模减半的两个子问题。", hold=3.6)
-        note.say("求值点若取成单位根，E 和 O 只要在一半的根上计算。", hold=3.2)
+        note.say("偶数下标收到 E 里；奇数下标提出一个 x，剩下的收到 O 里。规模这才减半。", hold=3.8)
+        note.say("取样点如果取成单位根，E 和 O 只要在一半的根上计算。", hold=3.2)
         note.clear()
         identity = Tex(
             R"f(x) = E(x^2) + x\,O(x^2)",
@@ -133,7 +133,7 @@ class ButterflyCombine(InteractiveScene):
         self.play(LaggedStart(*[FadeIn(m, scale=0.6) for m in nodes], lag_ratio=0.06, run_time=1.2))
         self.wait(0.5)
 
-        note.say("左边是两个半长 DFT 的第 k 项。同一对输入，要给出两个输出。", hold=3.2)
+        note.say("左边是已经算好的两个半长结果。同一对输入，要给出两个输出。", hold=3.2)
 
         # 四条连线，按来源分色：蓝=E 的贡献，绿=O 的贡献。
         # 权重只挂在从 O 出发的两条上 —— E 的两条系数都是 1。
@@ -205,7 +205,7 @@ class RecursionTree(InteractiveScene):
             blocks.move_to(UP * y)
             rows.add(blocks)
 
-        note.say("每往下一层，问题数翻倍，每个问题的规模减半。", hold=2.5)
+        note.say("每往下一层，问题个数翻倍，每个问题的规模减半。", hold=2.8)
         self.play(FadeIn(rows[0], UP), run_time=0.8)
         self.wait(0.4)
         for i in range(1, len(rows)):
@@ -223,8 +223,8 @@ class RecursionTree(InteractiveScene):
         self.play(LaggedStart(*[FadeIn(c, RIGHT) for c in costs], lag_ratio=0.2, run_time=1.4))
         self.wait(1.0)
 
-        note.say("每层的总规模都是 8。往回合并时，每层做的蝶形一样多。", hold=3.3)
-        note.say("两个半规模子问题，合并是线性。主定理给出 n log n。", hold=3.2)
+        note.say("每一层加起来，总规模都还是 8。往回合并时，每层做的蝶形一样多。", hold=3.4)
+        note.say("两个半规模子问题，合并只要线性时间。层数是 log n，所以总代价是 n log n。", hold=3.6)
         note.clear()
 
         rec = Tex(

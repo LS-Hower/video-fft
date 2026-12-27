@@ -64,10 +64,11 @@ class ProductAsRotation(InteractiveScene):
         self.wait(0.4)
 
         note = NarrationBoard(self)
-        note.say("模长是到原点的距离，辐角从正实轴量起。", hold=2.6)
+        note.say("平面上这个箭头就是一个复数。", hold=2.2)
+        note.say("它到原点的距离叫模长，从正实轴转过的角叫辐角。", hold=3.2)
 
         # ---- ① 乘 3：只拉伸，不转向
-        note.say("乘 3，箭头沿原方向拉到三倍长。", hold=2.0)
+        note.say("乘上实数 3，箭头沿原方向拉到三倍长，角度不变。", hold=2.6)
         times3 = Tex(R"\times 3", font_size=LABEL, color=ACCENT)
         times3.next_to(z_group[2], RIGHT, buff=0.35)
         ray = DashedLine(plane.n2p(0), plane.n2p(3.4 * z), color=MUTED, stroke_width=1.5)
@@ -78,7 +79,7 @@ class ProductAsRotation(InteractiveScene):
         self.play(r_tracker.animate.set_value(abs(z)), run_time=0.8)
 
         # ---- ② 乘 i：只旋转，不改长度
-        note.say("乘 i，箭头逆时针转 90°。", hold=1.8)
+        note.say("乘上 i，箭头逆时针转 90°，长度不变。", hold=2.4)
         times_i = Tex(R"\times i", font_size=LABEL, color=ACCENT)
         times_i.next_to(z_group[2], RIGHT, buff=0.35)
         self.play(Write(times_i))
@@ -109,7 +110,7 @@ class ProductAsRotation(InteractiveScene):
         self.play(theta_tracker.animate.set_value(arg_z), run_time=0.8)
 
         # ---- ③ z · w：先拉伸，再旋转
-        note.say("现在乘另一个复数：先把模长相乘，再把辐角相加。", hold=2.6)
+        note.say("再乘另一个复数：模长相乘，辐角相加。", hold=2.6)
         w_group = VGroup(
             get_complex_arrow(plane, w, color=W_COLOR),
             get_complex_dot(plane, w, color=W_COLOR),
@@ -155,7 +156,7 @@ class ProductAsRotation(InteractiveScene):
         new_panel.move_to(panel, UL)
         self.play(FadeOut(panel, shift=DOWN), FadeIn(new_panel, shift=UP))
         self.wait(1.0)
-        note.say("单位根都在圆上。后面每乘一次 omega，都只是旋转。", hold=3.0)
+        note.say("长度刚好为 1 的复数都在这个圆上。乘它只旋转，不伸缩。", hold=3.2)
 
         note.clear()
         identities = VGroup(
@@ -199,8 +200,8 @@ class QuotientGeometry(InteractiveScene):
         self.add(z_group, panel)
 
         note = NarrationBoard(self)
-        note.say("除以 w，模长除以 w 的模长，辐角减去 w 的辐角。", hold=2.8)
-        note.say("逆变换要把旋转方向反过来，用的就是这一步。", hold=2.8)
+        note.say("除法是乘法的反过来：模长相除，辐角相减。", hold=3.0)
+        note.say("以后要把旋转退回去，用的就是这一步。", hold=2.8)
 
         w_label = Tex(R"\div w", font_size=LABEL, color=W_COLOR)
         w_label.next_to(z_group[2], RIGHT, buff=0.35)
@@ -274,7 +275,7 @@ class EulerFormula(InteractiveScene):
         self.play(Write(label), FadeIn(panel, shift=LEFT))
 
         note = NarrationBoard(self)
-        note.say("在单位圆上，知道角度就能找到这个点。", hold=2.2)
+        note.say("长度为 1 的复数都落在这个单位圆上。知道转了多少度，就能找到这个点。", hold=3.4)
         self.play(ShowCreation(x_proj), ShowCreation(y_proj))
         self.play(theta_tracker.animate.set_value(self.THETA), run_time=1.4)
         self.wait(1.2)
@@ -283,7 +284,7 @@ class EulerFormula(InteractiveScene):
         self.wait(1.0)
 
         # 欧拉公式只当工具，短暂显示后收起
-        note.say("实部、虚部就是这个点的横纵坐标。写成指数，只是给它一个短名字。", hold=3.4)
+        note.say("横纵坐标就是实部和虚部。欧拉公式只是给这个点一个短名字。", hold=3.4)
         note.clear()
         euler = Tex(R"e^{i\theta} = \cos\theta + i\sin\theta",
                     font_size=KEY_FORMULA, color=ACCENT)
@@ -293,7 +294,7 @@ class EulerFormula(InteractiveScene):
         self.play(FadeOut(euler, UP))
 
         # 推广：乘上模长 r，得到极坐标表示
-        note.say("把单位圆上的箭头拉到长度 r，就得到复数的极坐标表示。后面写 omega，用的就是这种写法。", hold=3.4)
+        note.say("把长度从 1 拉到 r，就得到一般复数的极坐标写法。后面的单位根，也这么写。", hold=3.6)
         self.play(FadeOut(panel, UP), FadeOut(one_label),
                   FadeOut(x_proj), FadeOut(y_proj))
         label.clear_updaters()
@@ -305,7 +306,7 @@ class EulerFormula(InteractiveScene):
         self.play(theta_tracker.animate.set_value(self.THETA), run_time=1.0)
         self.wait(1.0)
 
-        note.say("绕一圈就回到 1。如果分 n 步转，每一步该转多少？", hold=2.8)
+        note.say("转一整圈，这个点回到 1。如果把一圈均分成 n 步，每一步该转多少？", hold=3.2)
         self.play(r_tracker.animate.set_value(1.0), run_time=0.8)
         self.play(theta_tracker.animate.set_value(TAU), run_time=1.6)
         self.wait(2.0)
@@ -344,8 +345,9 @@ class RootsOfUnity(InteractiveScene):
         self.play(Write(definition))
 
         note = NarrationBoard(self)
-        note.say("指数里的负号，只是和常见数值库同一套旋转方向。几何上仍是把一圈均分成 n 份。", hold=3.6)
-        note.say("从 1 出发，每次转一圈的 n 分之一。走满 n 步刚好回到 1，所以 1 有 n 个 n 次方根。", hold=3.6)
+        note.say("把一圈均分成 n 份，每一份对应 1 的一个 n 次方根。", hold=3.2)
+        note.say("公式里的负号，只是和常见数值库同一套旋转方向，几何上仍是均分圆周。", hold=3.4)
+        note.say("从 1 出发，每次转一份。走满 n 步刚好回到 1，所以一共有 n 个。", hold=3.4)
         self.play(
             LaggedStart(*map(ShowCreation, spokes), lag_ratio=0.08, run_time=2),
             LaggedStart(*[FadeIn(d, scale=0.5) for d in dots], lag_ratio=0.08, run_time=2),
@@ -355,7 +357,7 @@ class RootsOfUnity(InteractiveScene):
         self.wait(1.0)
 
         # ---------------- 性质① 半圈反号
-        note.say("转半圈，落到圆上正对面的点，相当于乘 −1。", hold=2.5)
+        note.say("转半圈，落到圆上正对面，相当于乘 −1。", hold=2.6)
         opposite = VGroup(*[
             DashedLine(plane.n2p(roots[k]), plane.n2p(roots[k + n // 2]),
                        color=SUM_COLOR, stroke_width=2)
@@ -381,7 +383,7 @@ class RootsOfUnity(InteractiveScene):
         sym_formula.to_corner(UR, buff=0.45)
         self.play(Write(sym_formula))
         self.wait(1.6)
-        note.say("蝶形上下两路相差半圈，用的就是这个负号。", hold=2.8)
+        note.say("后面把两条路合起来时，差的就是这个半圈。", hold=2.8)
         self.play(FadeOut(sym_formula, UP), FadeOut(opposite),
                   FadeOut(highlight), FadeOut(minus_one))
 
@@ -412,7 +414,7 @@ class RootsOfUnity(InteractiveScene):
         halving_formula.to_corner(UR, buff=0.45)
         self.play(Write(halving_formula))
         self.wait(1.6)
-        note.say("子问题的取样点，正好是一半规模的单位根。", hold=2.8)
+        note.say("规模减半之后，要取样的点正好是更少的那一组根。", hold=3.2)
         self.play(FadeOut(halving_formula, UP), FadeOut(rings), FadeOut(half_labels))
 
         # ---------------- 性质③ 求和为零
@@ -443,4 +445,4 @@ class RootsOfUnity(InteractiveScene):
         sum_formula.to_corner(UR, buff=0.45)
         self.play(Write(sum_formula))
         self.wait(1.8)
-        note.say("所以在单位根上求值可以反过来做。逆变换会用到这一点。", hold=3.2)
+        note.say("各次幂加起来是零，这组根上的求值可以反过来还原。逆变换会用到。", hold=3.6)

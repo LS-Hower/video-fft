@@ -29,7 +29,7 @@ class PolynomialRepresentations(InteractiveScene):
         self.play(Write(poly))
 
         note = NarrationBoard(self)
-        note.say("先按幂次从低到高，把系数列出来。", hold=1.9)
+        note.say("先看一个多项式。按幂次从低到高，把系数列出来。", hold=2.6)
 
         vec = Tex(R"\begin{bmatrix} 3 \\ 2 \\ 5 \\ 1 \end{bmatrix}",
                   font_size=KEY_FORMULA, color=ACCENT)
@@ -77,7 +77,7 @@ class PolynomialRepresentations(InteractiveScene):
             for dot, tag in zip(pts, tags)
         ], lag_ratio=0.25), run_time=1.6)
 
-        note.say("只要横坐标互不相同，四个点就能确定一个最高三次的多项式。", hold=3.2)
+        note.say("只要取样点的横坐标互不相同，四个点就能确定一个最高三次的多项式。", hold=3.4)
         note.say("系数方便书写，点值方便相乘。后面要加速的，是这两种表示之间的转换。", hold=3.4)
 
         # ---------------- 收束：两种表示并列
@@ -157,7 +157,7 @@ class PolynomialMultiplication(InteractiveScene):
         times = Tex(R"\times", font_size=LABEL, color=MUTED)
         times.move_to((f_vec.get_right() + g_vec.get_left()) / 2)
 
-        note.say("左边逐对乘系数。一个有 4 项，一个有 3 项。", hold=2.4)
+        note.say("现在把两个多项式乘起来。左边逐对乘系数：一个 4 项，一个 3 项。", hold=3.2)
         self.play(
             Write(left_title),
             FadeIn(f_vec, RIGHT),
@@ -184,7 +184,7 @@ class PolynomialMultiplication(InteractiveScene):
         right_title = Text("点值表示", font=CH_FONT, font_size=LABEL, color=ODD_COLOR)
         right_title.move_to(RIGHT * 3.4 + UP * 2.6)
 
-        note.say("右边只乘同一个横坐标处的两个函数值。", hold=2.4)
+        note.say("右边先写成点值，同一横坐标处的两个函数值直接相乘。", hold=3.0)
 
         rows = VGroup(*[
             VGroup(
@@ -207,7 +207,7 @@ class PolynomialMultiplication(InteractiveScene):
 
         # ---------------- 收束：渐近复杂度
         note.say("乘积最高是五次，所以右边取 6 个点就够了。", hold=2.6)
-        note.say("点值相乘是线性的。按定义把系数变成点值，却仍是平方次。", hold=3.2)
+        note.say("点值相乘是线性的。贵的是：按定义把系数变成点值，仍是平方次。", hold=3.4)
         note.clear()
 
         big_l = VGroup(
@@ -267,7 +267,7 @@ class DFTAndFFT(InteractiveScene):
         known.next_to(pairs, DOWN, buff=0.7)
         self.play(Write(known))
 
-        note.say("取点的位置固定为单位根，横坐标不必再写。剩下的就是在这些根上求值。", hold=3.2)
+        note.say("如果特意把取样点选成单位根，横坐标是固定的，不必再写。剩下的就是在这些根上求值。", hold=3.6)
 
         values = Tex(
             R"f(z_0),\ \ f(z_1),\ \ \dots,\ \ f(z_{n-1})",
@@ -287,13 +287,13 @@ class DFTAndFFT(InteractiveScene):
         eval_as = Tex(R"X_k = f(\omega_n^k)", font_size=LABEL, color=WHITE)
         eval_as.next_to(values, DOWN, buff=0.45)
         self.play(Write(eval_as))
-        note.say("离散傅里叶变换，就是把系数送到 n 个单位根上。", hold=3.0)
+        note.say("离散傅里叶变换，就是把系数送到 n 个单位根上求值。", hold=3.2)
         note.clear()
         dft = Tex(R"X_k = \sum_{m=0}^{n-1} x_m\,\omega_n^{km}",
                   font_size=KEY_FORMULA, color=ACCENT)
         dft.next_to(eval_as, DOWN, buff=0.55)
         self.play(Write(dft))
-        note.say("把多项式在第 k 个根上展开，系数就是求和里的 x_m。", hold=3.2)
+        note.say("把多项式在第 k 个根上展开，求和里的 x_m 就是原来的系数。", hold=3.2)
         self.play(
             FadeOut(pairs), FadeOut(known), FadeOut(values), FadeOut(to_values),
             FadeOut(eval_as),
@@ -348,7 +348,7 @@ class DFTAndFFT(InteractiveScene):
         for cost, arr in zip(costs, arrows):
             cost.next_to(arr, DOWN, buff=0.14)
 
-        note.say("多项式相乘可以改道：先变点值，逐点乘完，再变回系数。", hold=3.2)
+        note.say("多项式相乘可以改道：先变成点值，逐点乘完，再变回系数。", hold=3.2)
         self.play(
             LaggedStart(*[FadeIn(b, UP) for b in boxes], lag_ratio=0.18, run_time=1.6),
             LaggedStart(*[GrowArrow(a) for a in arrows], lag_ratio=0.18, run_time=1.6),
