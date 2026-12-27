@@ -63,12 +63,11 @@ EVENTS = [
     ("1805", "高斯", "写下早期做法，未发表"),
     ("1965", "Cooley–Tukey", "重新提出并发表"),
     ("1997", "FFTW", "按机器选计算方案"),
-    ("2026", "上界研究", "预印本，尚待评议"),
 ]
 
 
 class HumanStory(InteractiveScene):
-    """4.2 人文脉络：一条时间线，四个节点，各补一句。"""
+    """4.2 人文脉络：高斯、Cooley–Tukey、FFTW。预印本不讲。"""
 
     def construct(self):
         note = NarrationBoard(self)
@@ -77,13 +76,12 @@ class HumanStory(InteractiveScene):
         line.move_to(UP * 0.45)
         self.play(ShowCreation(line), run_time=1.0)
 
-        xs = [-4.4, -1.5, 1.4, 4.4]
-        colors = [MUTED, ACCENT, FAST_COLOR, ROOT_COLOR]
+        xs = [-4.5, 0.0, 4.5]
+        colors = [MUTED, ACCENT, FAST_COLOR]
         comments = [
             "分治的想法比电子计算机早一个半世纪，只是当时没有发表。",
             "1965 年写出来并发表，才成为后来的标准算法。",
-            "作业名叫东半球最强傅里叶分析师，和 Fastest Fourier Transform in the West 对仗。",
-            "精确运算模型允许中间系数任意大。上界来自预印本，尚待评议。",
+            "1997 年的 FFTW，会针对眼前这台机器自动挑选计算方案。",
         ]
 
         for (year, who, what), x, color, comment in zip(EVENTS, xs, colors, comments):
@@ -103,8 +101,11 @@ class HumanStory(InteractiveScene):
                 FadeIn(portrait, UP), FadeIn(dot, scale=0.5),
                 FadeIn(year_tex), FadeIn(what_text, UP), run_time=0.7,
             )
-            note.say(comment, hold=3.2)
-            if year == "2026":
-                note.say("常数极大，目前给不出实用的分界点。也不表示浮点实现或实际算力变快。", hold=3.6)
+            note.say(comment, hold=3.4)
+            if year == "1997":
+                note.say(
+                    "同一套变换，在不同处理器上走不同的分解，所以叫 Fastest Fourier Transform in the West。",
+                    hold=3.8,
+                )
 
-        self.wait(1.2)
+        self.wait(1.6)
