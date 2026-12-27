@@ -33,6 +33,18 @@
 档位：`-l` 480p、`-m` 720p、`--hd` 1080p、`--uhd` 4K。`custom_config.yml` 默认
 1920×1080 @ 30fps，成片用 `--hd`。`videos/` 不进仓库。
 
+日常预览用 `scripts/preview.py`（按成片顺序渲染、拼接、打开；`-q` 选画质）：
+
+```bash
+python scripts/preview.py                  # 默认 480p 全片
+python scripts/preview.py -q hd
+python scripts/preview.py --scene RollingCode
+python scripts/preview.py --last-frame
+```
+
+`assets/fft_example.cpp` 不改。正文滚动走 `get_code_lines()`（行首空格换成 NBSP，否则
+Pango 会吃掉缩进）；开场收束、蝶形、代码章结尾用 `get_code_wallpaper()` 作淡背景。
+
 单场与整章（低清预览）：
 
 ```bash

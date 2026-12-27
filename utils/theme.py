@@ -36,3 +36,4 @@ SUM_COLOR = RED_C        # 求和/重心/负号支
 MUTED = GREY_A           # 次要元素
 COST_COLOR = RED_C       # O(n^2) 一侧
 FAST_COLOR = TEAL_C      # O(n log n) 一侧
+CODE_WALL_COLOR = GREY_C # 背景代码，必须很淡

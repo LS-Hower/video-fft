@@ -77,6 +77,11 @@ python -m manimlib scenes/ch01_complex.py ProductAsRotation -w -o     # 渲染�
 python -m manimlib scenes/ch01_complex.py ProductAsRotation -e 120    # 第 120 行进交互式 iPython（旧写法 -se）
 python -m manimlib scenes/ch01_complex.py -a -l -w                    # 整文件所有场景
 python -m manimlib scenes/ch01_complex.py SceneX -w -n 3,6            # 只渲染第 3~6 个动画
+python scripts/preview.py                                            # 480p 全片并打开（无 manimlib 时自动改用 .venv）
+python scripts/preview.py -q hd                                      # 1080p
+python scripts/preview.py --scene RollingCode                        # 只渲一场
+python scripts/preview.py --last-frame                               # 只出末帧 PNG
+python scripts/preview.py --list                                     # 打印成片顺序
 ```
 
 `-p` 在这个版本是 presenter mode，**不是** preview。只加 `-s` 不加 `-w` 会开窗等待交互；离线出图必须 `-w -s`。交互式下 `checkpoint_paste()` 的用法见 `3b1b/videos` 仓库 README。

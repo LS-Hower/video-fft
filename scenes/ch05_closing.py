@@ -7,14 +7,10 @@
 互为镜像，内部自洽、结果等价。展示时用浮窗点明，不改代码。
 """
 
-from pathlib import Path
-
 from manimlib import *
 
 from utils.theme import *
 from utils.mobjects import *
-
-CODE_PATH = Path(__file__).resolve().parent.parent / "assets" / "fft_example.cpp"
 
 
 def popup(text, color=ACCENT, max_width=4.6):
@@ -42,17 +38,9 @@ class RollingCode(InteractiveScene):
     SEGMENTS = [4.2, 4.4, 4.2, 4.4, 4.2, 3.0]
 
     def construct(self):
-        raw = CODE_PATH.read_text(encoding="utf-8")
-
         # 不能用 manimgl 的 Code / MarkupText：这个版本的 Text 不支持 \n，
-        # 多行字符串会被排成逐字符竖排。逐行建 Text 再纵向排列才正确。
-        lines = VGroup(*[
-            Text(ln.rstrip() if ln.strip() else " ",
-                 font=EN_FONT, font_size=self.FONT_SIZE, color=GREY_B)
-            for ln in raw.splitlines()
-        ])
-        lines.arrange(DOWN, aligned_edge=LEFT, buff=0.045)
-        code = lines
+        # 且行首空格会被 Pango 吃掉。逐行 Text + NBSP 见 get_code_lines()。
+        code = get_code_lines(font_size=self.FONT_SIZE, color=GREY_B)
 
         # to_edge(UP) 只改纵坐标，set_x 在这里又没生效，直接算中心点最稳：
         # 顶部留 0.45 边距，水平居中
@@ -92,11 +80,21 @@ class RollingCode(InteractiveScene):
         self.wait(2.6)
         self.play(FadeOut(mirror, DOWN), run_time=0.4)
 
-        # 收尾：回到片头标题，首尾呼应
+        # 收尾：代码退成背景墙，标题叠在上面，首尾呼应
         title = Text("傅里叶变换", font=CH_FONT, font_size=HEADING, color=WHITE)
         subtitle = Text("Fourier Transform", font=EN_FONT, font_size=LABEL, color=MUTED)
         ending = VGroup(title, subtitle).arrange(DOWN, buff=0.32).move_to(ORIGIN)
+        backing = RoundedRectangle(
+            width=ending.get_width() + 1.4,
+            height=ending.get_height() + 0.9,
+            corner_radius=0.22,
+            fill_color=BLACK,
+            fill_opacity=0.80,
+            stroke_color=ACCENT,
+            stroke_width=1.2,
+            stroke_opacity=0.35,
+        ).move_to(ending)
 
-        self.play(FadeOut(code, DOWN), run_time=1.2)
-        self.play(FadeIn(ending, UP), run_time=1.4)
+        self.play(code.animate.set_opacity(0.12), run_time=1.0)
+        self.play(FadeIn(backing), FadeIn(ending, UP), run_time=1.2)
         self.wait(3.0)

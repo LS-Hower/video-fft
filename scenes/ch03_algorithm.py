@@ -105,6 +105,9 @@ class ButterflyCombine(InteractiveScene):
 
     def construct(self):
         note = NarrationBoard(self)
+        wall = get_code_wallpaper(opacity=0.07)
+        self.add(wall)
+        self.bring_to_back(wall)
 
         e_dot = Dot(LEFT * 3.4 + UP * 1.5, radius=0.10, fill_color=EVEN_COLOR, stroke_width=0)
         o_dot = Dot(LEFT * 3.4 + DOWN * 1.5, radius=0.10, fill_color=ODD_COLOR, stroke_width=0)
@@ -155,7 +158,11 @@ class ButterflyCombine(InteractiveScene):
         ).arrange(DOWN, buff=0.3, aligned_edge=LEFT)
         results.to_edge(DOWN, buff=0.55)
 
-        self.play(LaggedStart(*[FadeIn(r, UP) for r in results], lag_ratio=0.35), run_time=1.4)
+        self.play(
+            LaggedStart(*[FadeIn(r, UP) for r in results], lag_ratio=0.35),
+            wall.animate.set_opacity(0.04),
+            run_time=1.4,
+        )
         self.wait(4.0)
 
 

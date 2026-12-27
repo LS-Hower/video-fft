@@ -6,11 +6,16 @@ ComplexPlane 换算，业务代码里不出现手算坐标。
 借鉴过 3b1b 代码（CC BY-NC-SA 4.0）的地方已在 docstring 注明出处，实现为本仓库重写。
 """
 
+from pathlib import Path
+
 from manimlib import *
 import numpy as np
 
 from utils.theme import *
 from utils.fft import roots_of_unity
+
+CODE_PATH = Path(__file__).resolve().parent.parent / "assets" / "fft_example.cpp"
+NBSP = "\u00a0"
 
 
 # ------------------------------------------------------------------ 复平面
@@ -257,3 +262,46 @@ def get_readout(
         number,
     ).arrange(RIGHT, buff=0.15)
     return group, number
+
+
+# ------------------------------------------------------------------ 代码（展示 / 背景墙）
+
+def format_code_line(raw: str) -> str:
+    """Pango ``Text`` 会丢掉行首 U+0020，缩进改成不换行空格才能保住。"""
+    if not raw.strip():
+        return NBSP
+    expanded = raw.expandtabs(4).rstrip()
+    n = len(expanded) - len(expanded.lstrip(" "))
+    return NBSP * n + expanded.lstrip(" ")
+
+
+def get_code_lines(
+    font_size=10,
+    color=GREY_B,
+    start=0,
+    n_lines=None,
+    path: Path | None = None,
+):
+    """逐行 ``Text``，缩进已换成 NBSP。不要用 manimgl 的 Code / MarkupText。"""
+    src = (path or CODE_PATH).read_text(encoding="utf-8").splitlines()
+    chunk = src[start:] if n_lines is None else src[start:start + n_lines]
+    lines = VGroup(*[
+        Text(format_code_line(ln), font=EN_FONT, font_size=font_size, color=color)
+        for ln in chunk
+    ])
+    lines.arrange(DOWN, aligned_edge=LEFT, buff=0.045)
+    return lines
+
+
+def get_code_wallpaper(
+    font_size=9,
+    color=CODE_WALL_COLOR,
+    opacity=0.12,
+    start=0,
+    n_lines=None,
+):
+    """低透明度代码墙，只烘托技术感，不进入讲解。"""
+    wall = get_code_lines(font_size=font_size, color=color, start=start, n_lines=n_lines)
+    wall.set_opacity(opacity)
+    wall.move_to(UP * (FRAME_Y_RADIUS - 0.2 - wall.get_height() / 2))
+    return wall
