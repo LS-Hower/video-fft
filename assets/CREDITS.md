@@ -6,6 +6,7 @@
 | 文件（`assets/` 下） | 来源 | 许可 | 可商用 | 备注 |
 | --- | --- | --- | --- | --- |
 | `raster_images/portrait_Gauss.jpg` | [Carl Friedrich Gauss 1840 by Jensen](https://commons.wikimedia.org/wiki/File:Carl_Friedrich_Gauss_1840_by_Jensen.jpg)，Christian Albrecht Jensen，1840 | 公有领域 | 是 | 时间线·高斯 |
+| `raster_images/portrait_Tukey.jpg` | [MacTutor：John Tukey](https://mathshistory.st-andrews.ac.uk/Biographies/Tukey/)，大图 [Tukey.jpeg](https://mathshistory.st-andrews.ac.uk/Biographies/Tukey/Tukey.jpeg) | MacTutor 称多数肖像公有领域，站点[不持有图像版权](https://mathshistory.st-andrews.ac.uk/Miscellaneous/copyright/) | 作业使用 | 时间线·Cooley–Tukey 节点用 Tukey 肖像 |
 | `raster_images/fftw_logo.png` | [Fftw-logo-med.gif](https://commons.wikimedia.org/wiki/File:Fftw-logo-med.gif)，转成 PNG | PD-textlogo | 是 | 时间线·FFTW 字标，无作者肖像 |
 | `raster_images/ch00_audio.jpg` | [Sine wave 10 kHz displayed on analog oscilloscope.jpg](https://commons.wikimedia.org/wiki/File:Sine_wave_10_kHz_displayed_on_analog_oscilloscope.jpg)，Pittigrilli | CC BY-SA 4.0 | 是（须署名、相同方式共享） | 应用墙·音频 |
 | `raster_images/ch00_imaging.png` | [Fourier filtering.png](https://commons.wikimedia.org/wiki/File:Fourier_filtering.png)，Devcore | CC0 | 是 | 应用墙·图像；裁切右上角滤波后雕像 |

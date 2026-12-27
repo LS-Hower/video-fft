@@ -11,6 +11,7 @@
     py scripts/preview.py -q hd
     py scripts/preview.py --scene Finale
     py scripts/preview.py --last-frame
+    # 全片拼完后若 assets/audio/ 里有三首 mp3，会自动叠配乐
 """
 
 from __future__ import annotations
@@ -22,6 +23,7 @@ import os
 import subprocess
 import sys
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 SCENES_DIR = ROOT / "scenes"
@@ -151,6 +153,25 @@ def render_one(scene_path: Path, cls: str, manim_flags: list[str], last_frame: b
     return out
 
 
+def load_mux_music() -> Any:
+    path = Path(__file__).resolve().parent / "mux_music.py"
+    spec = importlib.util.spec_from_file_location("mux_music", path)
+    if spec is None or spec.loader is None:
+        raise SystemExit(f"无法加载 {path}")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def mux_score(video: Path) -> Path:
+    mux_music = load_mux_music()
+    if not mux_music.tracks_ready():
+        print("没有本地配乐，跳过叠音。把三首 mp3 放到 assets/audio/。", flush=True)
+        return video
+    print("\n=== 叠配乐 ===", flush=True)
+    return mux_music.mux(video)
+
+
 def concat(parts: list[Path], dest: Path) -> None:
     VIDEOS.mkdir(exist_ok=True)
     listing = VIDEOS / "_preview_concat.txt"
@@ -239,6 +260,7 @@ def main(argv: list[str] | None = None) -> int:
     else:
         dest = VIDEOS / f"preview_{tag}.mp4"
         concat(rendered, dest)
+        dest = mux_score(dest)
         print(f"\n成片：{dest}")
 
     if not args.no_play:

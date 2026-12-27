@@ -203,7 +203,7 @@ def get_picture_card(
 
 
 def get_story_portrait(who: str, width: float, height: float, color):
-    """时间线节点图：高斯肖像 / 问号 / FFTW 字标。姓名在场景里另标。"""
+    """时间线节点图：高斯肖像 / Tukey 肖像 / FFTW 字标。姓名在场景里另标。"""
     spec = STORY_MEDIA[who]
     fill = "#e6e6e6" if spec.get("light") else BLACK
     frame = RoundedRectangle(

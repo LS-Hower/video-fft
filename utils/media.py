@@ -25,7 +25,9 @@ STORY_MEDIA = {
         "light": False,
     },
     "Cooley–Tukey": {
-        "kind": "mark",
+        "kind": "raster",
+        "file": "portrait_Tukey.jpg",
+        "fit": "cover",
         "light": False,
     },
     "FFTW": {

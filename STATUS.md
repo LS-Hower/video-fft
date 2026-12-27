@@ -19,8 +19,8 @@
   **`videos/` 不进仓库**，clone 之后需要自己渲染；命令见
   `scripts/production_notes.md` 的「渲染与拼接」。
 - 应用墙 12 张卡和时间线三节点已换成可核许可的配图，登记在
-  `assets/CREDITS.md` / `utils/media.py`。高斯用 1840 油画；Cooley–Tukey 无自由肖像，
-  用大问号；FFTW 用字标。卡片底部和时间线旁另标领域名 / 姓名。
+  `assets/CREDITS.md` / `utils/media.py`。高斯用 1840 油画；Cooley–Tukey 节点用
+  MacTutor 的 Tukey 肖像；FFTW 用字标。卡片底部和时间线旁另标领域名 / 姓名。
 - 环境仅支持 Windows，依赖由 `requirements.txt` 从网络按固定 commit 安装；
   首次 clone 后按 `README.md` 装环境并复验三件事。
 
@@ -48,15 +48,15 @@
 ### 素材
 
 - **配图已接入**：应用墙与时间线不再用占位符。若要换图，改 `utils/media.py`
-  并更新 `assets/CREDITS.md`。Cooley / Tukey / FFTW 作者肖像仍缺，未用不明来源网图。
+  并更新 `assets/CREDITS.md`。Cooley 本人肖像仍缺；Tukey 用 MacTutor 照片。
 - 应用卡片只写领域名（「图像处理」而非「JPEG」）是有意的：JPEG 类编码走 DCT，
   写成 FFT 不准确。
 
 ### 配乐
 
-- 曲目已定（见 `scripts/production_notes.md`「配乐」），音频尚未入库。
-  找到可使用的文件后再叠进成片；视频变长则在 Hypothesis 与 Grant's Etude
-  之间留白，变短则在收束处略拖，不要为贴合歌曲砍讲解。
+- 三首 3Blue1Brown 配乐在 `assets/audio/`（本地，不进 git）。全片按
+  Euler's Clock → Hypothesis → 留白 → Grant's Etude 叠音，第三首结束对齐片尾。
+  `py scripts/preview.py` 拼完会自动 mux；也可 `py scripts/mux_music.py videos/preview_480p.mp4`。
 
 ### 成片与交付
 
@@ -81,7 +81,7 @@
 | 是否调整整体节奏 | 成片约 7 分钟量级 | 是否展开算法章、是否设任何时长目标 | 影响多章 `wait`；须遵守「不预设时长、不削足适履」 |
 | 是否出其他清晰度 | 已有 1080p 与 480p 预览 | 是否需要 720p / 4K 版 | 渲染耗时与文件体积；4K 在部分设备上播放不流畅 |
 | 成片如何共享 | 只有本机文件 | GitHub Release / 网盘 / 视频平台，是否配封面与章节标记 | 决定要不要把成片纳入版本管理或另设流程 |
-| 真实素材用哪些 | 已接入 Commons / 自制图，见 CREDITS | 是否替换 FFTW 字标 | Cooley–Tukey 已定为问号 |
+| 真实素材用哪些 | 已接入 Commons / MacTutor / 自制图，见 CREDITS | 是否替换 FFTW 字标 | Cooley–Tukey 节点用 Tukey 肖像 |
 | 分工方式 | 未分配 | 谁负责哪几章、如何同步改动 | 影响是否要拆分支 / 约定 review 流程 |
 | 是否引入自动化检查 | 纯手工验证 | 是否加 CI 做语法检查或低清冒烟渲染 | 需要额外环境与维护成本 |
 

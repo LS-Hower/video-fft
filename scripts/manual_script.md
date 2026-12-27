@@ -9,7 +9,7 @@
 - 列举傅里叶变换应用例子时展示配图；
 - 提到任何一个人物时展示肖像画。
 
-应用墙和时间线配图已接入（见 `assets/CREDITS.md`）。Cooley–Tukey 无自由肖像，画面用问号。
+应用墙和时间线配图已接入（见 `assets/CREDITS.md`）。Cooley–Tukey 节点用 Tukey 肖像。
 
 接下来是视频内容。
 

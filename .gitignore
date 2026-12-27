@@ -222,6 +222,10 @@ __marimo__/
 # Local Commons dump, not the installed assets
 assets/raster_images/_review/
 
+# 3Blue1Brown score: local only, not committed
+*.mp3
+assets/audio/*.mp3
+
 # Manim render output
 videos/
 latex_cache/
