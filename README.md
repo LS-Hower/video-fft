@@ -1,7 +1,10 @@
 # video-fft
 
 对快速傅里叶变换算法的讲解视频。用 3b1b 版 Manim（manimgl）写场景代码并渲染成片。
-北京邮电大学《算法设计与分析》可选小组作业；已投稿哔哩哔哩。仓库：[LS-Hower/video-fft](https://github.com/LS-Hower/video-fft)。
+北京邮电大学《算法设计与分析》可选小组作业；已投稿哔哩哔哩。
+
+- 仓库：[LS-Hower/video-fft](https://github.com/LS-Hower/video-fft)
+- 视频：[分治之极致——快速傅里叶变换 | 北邮算法课可选作业](https://www.bilibili.com/video/BV1mC2JzqEYW/)
 
 **仅支持 Windows**（协作双方均使用 Windows）：字体常量、venv 激活脚本、路径分隔符、ffmpeg 与 LaTeX 安装方式都按 Windows 约定，不做跨平台适配。
 
